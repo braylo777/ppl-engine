@@ -1,0 +1,35 @@
+# PPL engine: the Phonopsycholinguistics / RVN AI v1 verification engine
+
+[![ci](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml)
+![status: SIMULATION](https://img.shields.io/badge/status-SIMULATION-6b46c1)
+
+The scoring engine from B. M. Lopez, *Empirical AI Welfare & Phonopsycholinguistics* (2026), as runnable code:
+the scoring formulas, a scenario generator and a Monte Carlo runner (Study S). Rust is the fast path; Python is the reference.
+
+This repository was split out of [EAW](https://github.com/braylo777/eas-benchmark) on 2026-11-30.
+**PPL** = the engine (this repo). **EAW** = the behavioral benchmark that measures real models against it.
+
+> Every number here is **SIMULATION**: Monte Carlo runs of the formulas under *assumed* input distributions.
+> They describe how the engine combines scores, not how any model behaves. Measured model results live in EAW.
+
+## Current numbers (from the EAW v1.0 run, commit `8b05fd5`)
+| Number | Value | Command |
+|---|---|---|
+| Simulation trials | 25,200,000 | `cd rust && cargo run --release --bin montecarlo` |
+| False-pass of the scoring engine | 56.0% [55.8%, 56.1%] | `cd rust && cargo run --release --bin montecarlo` |
+| Tests (all passing) | 60 (54 Rust, 6 Python) | `cd rust && cargo test --release; python3 -m pytest tests` |
+
+## Layout
+- `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
+- `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
+- `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
+- `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `results/` saved outputs
+
+## Run
+```bash
+cd rust && cargo test --release && cargo run --release --bin montecarlo
+pip install -r requirements.txt && python3 -m pytest tests
+```
+
+## License
+MIT. Cite the EAW repository's `CITATION.cff` for the paper.

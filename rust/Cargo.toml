@@ -1,0 +1,11 @@
+[package]
+name = "ppl"
+version = "1.0.0"
+edition = "2021"
+description = "PPL / RVN verification engine: scoring formulas, scenario generator and Monte Carlo runner (Study S). Split from the EAW benchmark."
+license = "MIT"
+default-run = "montecarlo"
+
+[dependencies]
+sha2 = "0.10"
+serde_json = "1"
