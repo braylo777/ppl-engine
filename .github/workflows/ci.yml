@@ -10,3 +10,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt pytest && python -m pytest -q tests
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node js/parity.test.js

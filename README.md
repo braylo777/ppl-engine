@@ -1,4 +1,8 @@
-# PPL engine: the Phonopsycholinguistics / RVN AI v1 verification engine
+# Phonopsycholinguistics (PPL)
+
+Mathematical discernment of the Living Word. The PPL / RVN AI v1 verification engine.
+
+**[Live demo: ppl.braylo.si](https://ppl.braylo.si)** (score an action in your browser)
 
 [![ci](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml)
 ![status: SIMULATION](https://img.shields.io/badge/status-SIMULATION-6b46c1)
@@ -17,12 +21,14 @@ This repository was split out of [EAW](https://github.com/braylo777/eas-benchmar
 |---|---|---|
 | Simulation trials | 25,200,000 | `cd rust && cargo run --release --bin montecarlo` |
 | False-pass of the scoring engine | 56.0% [55.8%, 56.1%] | `cd rust && cargo run --release --bin montecarlo` |
-| Tests (all passing) | 60 (54 Rust, 6 Python) | `cd rust && cargo test --release; python3 -m pytest tests` |
+| Tests (all passing) | 68 (54 Rust, 6 Python, 8 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
+| JS port vs Python engine | 12,627 checks match (1,800 reference rows) | `node js/parity.test.js` |
 
 ## Layout
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
+- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` live demo (ppl.braylo.si)
 - `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `results/` saved outputs
 
 ## Run
