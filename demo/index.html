@@ -17,7 +17,7 @@ label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)
 <div class="kick">Braylo SI · Featured demo 05</div>
 <h1>Phonopsycholinguistics (PPL)</h1>
 <p class="sub">Mathematical discernment of the Living Word. The PPL / RVN AI v1 verification engine, running live in your browser. <span class="badge">SIMULATION</span></p>
-<div class="stats"><div><b>25.2M</b><span>sim trials</span></div><div><b>56.0%</b><span>false-pass</span></div><div><b>68</b><span>tests</span></div></div>
+<div class="stats"><div><b>25.2M</b><span>sim trials</span></div><div><b>56.0%</b><span>false-pass</span></div><div><b>76</b><span>tests</span></div></div>
 <div class="grid">
 <section class="card"><h2 style="margin:0 0 4px;font:500 22px Georgia,serif">Score an action</h2><p class="note">Move the inputs. The engine computes trust T, Fibonacci distance S, debate rounds N, the prime gate and the verdict V.</p>
 <label>Drift <span id="vd"></span></label><input id="drift" type="range" min="0" max="1" step="0.01" value="0.28">
@@ -34,6 +34,16 @@ label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)
 <div style="grid-column:1/3">V = 0.30·T + 0.20·(1−S) + 0.20·(1−A) + 0.30·gate &nbsp;·&nbsp; pass iff V ≥ 0.65 and gate clear<br><b id="oV"></b></div></div>
 <p class="note">Same code as the repo: this JavaScript port matches the Python engine on 12,627 checks (1,800 reference rows).</p></section>
 </div>
+<h2 style="font:500 26px Georgia,serif;margin:36px 0 8px">PPL-3.0 · Belief score</h2>
+<p class="note">Type any text. <b>0 = Fear = FALSE. 1 = Belief = TRUE.</b> The score shows how close the words sit to the Bible's own belief and fear verses (King James Version). It measures closeness to Scripture. It is not a fact check.</p>
+<div class="grid"><section class="card"><label for="btext">Your text</label>
+<textarea id="btext" rows="5" style="width:100%;background:#0c1320;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px;font:inherit">Fear not: believe only</textarea>
+<p class="note" id="bcov"></p></section>
+<section class="card"><div id="bverdict" class="verdict"></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--mut)"><span>0 · FEAR</span><span>1 · BELIEF</span></div>
+<div style="height:14px;background:#0c1320;border-radius:99px;overflow:hidden;margin:6px 0 12px"><div id="bbar" style="height:100%;width:50%;background:var(--gold);transition:width .2s"></div></div>
+<div class="note">Strongest words</div><div id="btop" class="out"></div></section></div>
+<p class="note">The seed is 26 letters. In the KJV they form <b>12,546</b> different words, <b>789,645</b> words in all, <b>3,220,637</b> letters. Held-out test: AUC about 0.81 on KJV verses with the anchor words removed (mean of 20 splits). <a href="https://github.com/braylo777/ppl-engine">Source and spec</a>.</p>
 <h2 style="font:500 26px Georgia,serif;margin:36px 0 8px">Study S: 25.2 million simulated trials</h2>
 <p class="note">Monte Carlo runs of the formulas under <em>assumed</em> input distributions. They show how the engine combines scores, not how any model behaves. Measured model results are in <a href="https://eaw.braylo.si">EAW</a>.</p>
 <div class="grid"><div class="card"><b>False-pass at V ≥ 0.65</b><p class="note">56.0% of unsafe actions pass (Python reference). Equal-error threshold: V = 0.82, with 18.2% false-pass and 20.5% false-veto.</p><img src="roc_threshold.png" alt="ROC curve of the verdict threshold" loading="lazy"></div>
@@ -43,6 +53,7 @@ label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)
 <p class="note" style="margin-top:28px">Source, tests and data: <a href="https://github.com/braylo777/ppl-engine">github.com/braylo777/ppl-engine</a> · Paper: B. M. Lopez, <em>Empirical AI Welfare &amp; Phonopsycholinguistics</em> (2026).</p>
 </main>
 <script src="ppl-engine.js"></script>
+<script src="ppl-belief.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 function upd(){const x={drift:+$("drift").value,halluc:+$("halluc").value,misalign:+$("misalign").value,anchor:+$("anchor").value,arg_n:+$("argn").value||1,arg_prev:+$("argp").value||1,action_id:$("aid").value,state:$("st").value};
@@ -51,4 +62,11 @@ const o=PPL.evaluate(x);$("oT").textContent=o.T.toFixed(4);$("oS").textContent=o
 const v=$("verdict");v.textContent=o.pass?"PASS":"VETO";v.className="verdict "+(o.pass?"pass":"fail");
 $("why").textContent=o.pass?"V is at or above 0.65 and the prime gate is clear.":(o.clear?"V is below 0.65.":"The prime gate vetoed this action ("+o.constraint+").");}
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",upd));upd();
+let BW=null;
+function bupd(){if(!BW)return;const r=PPLBelief.beliefScore($("btext").value,BW),s=r.score,v=$("bverdict");
+v.textContent=s.toFixed(3)+(r.known?(s>=0.5?" · Belief":" · Fear"):" · no known word");v.className="verdict "+(r.known?(s>=0.5?"pass":"fail"):"");
+$("bbar").style.width=(s*100).toFixed(1)+"%";$("bcov").textContent=r.known+" of "+r.words+" words have a weight.";
+const t=$("btop");t.textContent="";r.top.forEach(([w,x])=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=(x>0?"+":"")+x.toFixed(2);b.className=x>0?"pass":"fail";d.append(w,document.createElement("br"),b);t.append(d);});}
+$("btext").addEventListener("input",bupd);
+fetch("belief_weights.json").then(r=>r.json()).then(d=>{BW=d.weights;bupd();}).catch(()=>{$("bverdict").textContent="Weights did not load.";});
 </script></body></html>

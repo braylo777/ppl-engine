@@ -13,3 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: node js/parity.test.js
+      - run: node js/belief.test.js
