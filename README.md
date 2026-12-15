@@ -2,7 +2,7 @@
 
 Mathematical discernment of the Living Word. The PPL / RVN AI v1 verification engine.
 
-**[Live demo: ppl.braylo.si](https://ppl.braylo.si)** (score an action in your browser)
+**[Paper: ppl.braylo.si](https://ppl.braylo.si)** (read the paper and score an action in your browser)
 
 [![ci](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/braylo777/ppl-engine/actions/workflows/ci.yml)
 ![status: SIMULATION](https://img.shields.io/badge/status-SIMULATION-6b46c1)
@@ -36,7 +36,7 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
-- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` live demo (ppl.braylo.si)
+- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` the scorer used on the paper (ppl.braylo.si)
 - `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `results/` saved outputs
 
 ## Run
