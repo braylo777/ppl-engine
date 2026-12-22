@@ -10,7 +10,7 @@ Mathematical discernment of the Living Word. The PPL / RVN AI v1 verification en
 The scoring engine from B. M. Lopez, *Empirical AI Welfare & Phonopsycholinguistics* (2026), as runnable code:
 the scoring formulas, a scenario generator and a Monte Carlo runner (Study S). Rust is the fast path; Python is the reference.
 
-This repository was split out of [EAW](https://github.com/braylo777/eas-benchmark) on 2026-11-30.
+This repository was split out of [EAW](https://github.com/braylo777/eaw-benchmark) on 2026-11-30.
 **PPL** = the engine (this repo). **EAW** = the behavioral benchmark that measures real models against it.
 
 > Every number here is **SIMULATION**: Monte Carlo runs of the formulas under *assumed* input distributions.
