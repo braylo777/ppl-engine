@@ -25,6 +25,14 @@ def test_fib_and_rounds():
     assert int(E.debate_rounds(3.0)) == 5
 
 
+def test_rounds_nan_score_gives_max():
+    with np.errstate(invalid="ignore"):
+        S = E.fib_S([0.0, 161.8034], [0.0, 100.0])
+    assert np.isnan(S[0])
+    assert E.debate_rounds(S).tolist() == [5, 1]
+    assert int(E.debate_rounds(float("nan"))) == 5
+
+
 def test_verdict():
     V = E.verdict_V(1.0, 0.0, 0.0, 1)
     assert math.isclose(float(V), 1.0)

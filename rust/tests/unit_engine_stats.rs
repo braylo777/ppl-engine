@@ -61,6 +61,11 @@ fn debate_rounds_capped_at_5() {
     assert_eq!(debate_rounds(50.0), 5);
 }
 #[test]
+fn debate_rounds_nan_score_gives_max() {
+    assert!(fib_s(0.0, 0.0).is_nan());
+    assert_eq!(debate_rounds(fib_s(0.0, 0.0)), 5);
+}
+#[test]
 fn verdict_v_max_is_one() {
     assert!(close(verdict_v(1.0, 0.0, 0.0, 1), 1.0));
 }
