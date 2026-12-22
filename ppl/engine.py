@@ -84,8 +84,8 @@ def fib_S(arg_n, arg_prev):
 
 
 def debate_rounds(S):
-    """N = min(5, ⌈5·S⌉)   (S = 0 gives N = 0 rounds)"""
-    return np.minimum(5, np.ceil(5 * np.asarray(S))).astype(int)
+    """N = min(5, ⌈5·S⌉)   (S = 0 gives N = 0 rounds; an undefined S, NaN, gives 5)"""
+    return np.fmin(5, np.ceil(5 * np.asarray(S))).astype(int)
 
 
 def verdict_V(T, S, A, prime_clear, w1=0.30, w2=0.20, w3=0.20, w4=0.30):

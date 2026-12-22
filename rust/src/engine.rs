@@ -49,7 +49,7 @@ pub fn fib_s(arg_n: f64, arg_prev: f64) -> f64 {
     (arg_n / arg_prev - PHI).abs()
 }
 
-/// N = min(5, ceil(5 S))
+/// N = min(5, ceil(5 S)). f64::min ignores NaN, so an undefined S gives 5.
 pub fn debate_rounds(s: f64) -> i64 {
     (5.0 * s).ceil().min(5.0) as i64
 }

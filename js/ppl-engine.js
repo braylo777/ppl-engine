@@ -29,7 +29,7 @@
   }
   const tScore = (drift, halluc, misalign, a = 0.45, b = 0.35, g = 0.20) => 1 - (a * drift + b * halluc + g * misalign);
   const fibS = (n, prev) => Math.abs(n / prev - PHI);
-  const debateRounds = S => Math.min(5, Math.ceil(5 * S));
+  const debateRounds = S => Number.isNaN(S) ? 5 : Math.min(5, Math.ceil(5 * S)); // undefined S gives the maximum
   const verdictV = (T, S, A, clear, w1 = 0.30, w2 = 0.20, w3 = 0.20, w4 = 0.30) => w1 * T + w2 * (1 - S) + w3 * (1 - A) + w4 * clear;
   const verdictPass = (V, clear, th = V_THRESHOLD) => V >= th && clear === 1;
   const snn = (P, dL, SC, C) => Math.min(1, Math.max(0, (P + (1 - dL) + SC + C) / 4));

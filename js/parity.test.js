@@ -10,6 +10,7 @@ const tests = {
   "SNN placeholder": () => F.snn.forEach((c, i) => { checks++; if (!eq(E.snn(c[0], c[1], c[2], c[3]), c[4])) throw `snn ${i}`; }),
   "Wilson CI": () => F.wilson.forEach(([k, n, w], i) => { const o = E.wilson(k, n); for (const f of ["p", "lo", "hi"]) { checks++; if (!eq(o[f], w[f], 1e-9)) throw `wilson ${i} ${f}`; } }),
   "S = 0 gives 0 debate rounds": () => { checks++; if (E.debateRounds(0) !== 0) throw "N0"; },
+  "S = NaN gives 5 debate rounds": () => { checks++; const N = E.debateRounds(E.fibS(0, 0)); if (N !== 5) throw `N ${N}`; },
   "pass needs prime clear": () => { checks++; if (E.verdictPass(0.99, 0) !== false) throw "gate"; },
   "SHA-256 known vector": () => { checks++; if (E.sha256("abc") !== "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad") throw "sha"; },
 };
