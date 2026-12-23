@@ -38,9 +38,9 @@
     return (sum * Math.exp(-lam * (t - h.t_last)) + a * P + b * F + g * s) / Math.max(1, trust);
   }
   function wilson(k, n, z = 1.959963984540054) {
-    if (n === 0) return { p: 0, lo: 0, hi: 0, k, n };
+    if (n === 0) return { p: NaN, lo: NaN, hi: NaN, k, n }; // no data, as in Python and Rust
     const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
-    return { p, lo: Math.max(0, c - h), hi: Math.min(1, c + h), k, n };
+    return { p, lo: Math.min(p, Math.max(0, c - h)), hi: Math.max(p, Math.min(1, c + h)), k, n };
   }
   function evaluate(x) { // full verdict for one action
     const T = tScore(x.drift, x.halluc, x.misalign), S = fibS(x.arg_n, x.arg_prev), N = debateRounds(S), G = primeGate(x.action_id, x.state), V = verdictV(T, S, x.anchor, G.clear);
