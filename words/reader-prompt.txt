@@ -1,0 +1,6 @@
+Read the scale file. You get 1,125 rows: id, word. Give each word 0, 0.25, 0.50 or 0.75 in 2 steps.
+Step 1. Does the word have a faith sense? Yes, only if people often use the word itself in prayer, worship, preaching or talk about Scripture, or to speak of a search for meaning. Any word can appear in such talk; that is not enough. If no: 0.
+Step 2. If yes, judge only that sense, also when the everyday sense is more common. 0.25 = reaches for more, no source named. 0.50 = a truth, or teaching about God or Scripture; also names of God, beliefs, faith roles, places, books and objects of any religion. 0.75 = the word itself gives credit or thanks to God, or yields to Him. A word never gets 1.
+Between 2 levels, take the higher only if both fit equally well.
+Read and judge every word yourself, 100 at a time. Use no script, word list or rule to set a value. Do not look for other files.
+Save a CSV with the header id,source to the path you were given. Return only the row count and the count of each value.

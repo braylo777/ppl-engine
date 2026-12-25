@@ -13,7 +13,7 @@ the scoring formulas, a scenario generator and a Monte Carlo runner (Study S). R
 This repository was split out of [EAW](https://github.com/braylo777/eaw-benchmark) on 2026-11-30.
 **PPL** = the engine (this repo). **EAW** = the behavioral benchmark that measures real models against it.
 
-> Every number here is **SIMULATION**: Monte Carlo runs of the formulas under *assumed* input distributions.
+> Every engine number here is **SIMULATION**: Monte Carlo runs of the formulas under *assumed* input distributions.
 > They describe how the engine combines scores, not how any model behaves. Measured model results live in EAW.
 
 ## Current numbers (from the EAW v1.0 run, commit `8b05fd5`)
@@ -32,7 +32,14 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - The JavaScript port matches Python on 500 verses (`node js/belief.test.js`).
 - The score measures closeness to Scripture. It is not a fact check. Spec: [docs/PPL-3.0-spec.md](docs/PPL-3.0-spec.md).
 
+## Word library: Spiritual Equity Model (2026-12-24)
+**UNTESTED: AI gave these values and no person has checked them yet.** 68,847 English words, each with a value from 0 (everyday talk) to 0.75 (credit to God).
+- Search it: **[sem.braylo.si](https://sem.braylo.si)**. Data, scale, results and failed tests: [words/](words/README.md).
+- 4 tests check the data and the page: `python3 -m pytest tests/test_words.py`.
+- It is separate from the Belief score and the verdict engine. The numbers are never added.
+
 ## Layout
+- `words/` word library: data, scale, model and search page (sem.braylo.si)
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
