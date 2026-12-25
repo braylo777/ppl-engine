@@ -34,12 +34,12 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 
 ## Word library: Spiritual Equity Model (2026-12-24)
 **UNTESTED: AI gave these values and no person has checked them yet.** 68,847 English words, each with a value from 0 (everyday talk) to 0.75 (credit to God).
-- Search it: **[sem.braylo.si](https://sem.braylo.si)**. Data, scale, results and failed tests: [words/](words/README.md).
+- Search it: **[ppl.braylo.si/words](https://ppl.braylo.si/words)**. Data, scale, results and failed tests: [words/](words/README.md).
 - 4 tests check the data and the page: `python3 -m pytest tests/test_words.py`.
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
 
 ## Layout
-- `words/` word library: data, scale, model and search page (sem.braylo.si)
+- `words/` word library: data, scale, model and `page.html` (ppl.braylo.si/words)
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
