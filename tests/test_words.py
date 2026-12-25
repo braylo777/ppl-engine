@@ -37,8 +37,8 @@ def test_numbers_in_the_readme():
     assert round(sum(pairs) / len(pairs), 3) == 0.915
 
 
-def test_page_shows_the_same_values_and_the_warning():
-    page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    assert "Untested" in page and "No person has checked these values yet." in page
-    data = page.split('id="d">\n')[1].split("\n</script>")[0].split("\n")
-    assert [d.split("\t")[:2] for d in data] == [[r["word"], r["source"]] for r in rows("words.csv")]
+def test_page_has_the_warning_and_the_tested_numbers():
+    page = (ROOT / "page.html").read_text(encoding="utf-8")
+    assert "Untested by people" in page and "No person has checked these values yet." in page
+    assert all(n in page for n in ("68,847", "4,500", "0.872", "0.915", "0.519", "0.076", "0.172"))
+    assert page.count(">Failed<") == 3

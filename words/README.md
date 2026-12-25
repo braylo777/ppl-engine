@@ -6,7 +6,7 @@ Part of [PPL](../README.md), by [Braylo](https://braylo.si).
 
 68,847 English words, each with a value from 0 to 0.75. The value answers 1 question: how much does the word point to God as the source?
 
-**[Search the words: sem.braylo.si](https://sem.braylo.si)**
+**[Search the words, data and tests: ppl.braylo.si/words](https://ppl.braylo.si/words)**
 
 | Value | Meaning | Examples |
 |---|---|---|
@@ -60,4 +60,4 @@ python3 words/model.py PATH/glove.6B.zip
 `glove.6B.zip` (822 MB) comes from https://nlp.stanford.edu/projects/glove/.
 
 ## License
-Code: MIT ([LICENSE](../LICENSE)). Word list: CC BY 4.0. Data sources: [NOTICE.md](NOTICE.md). The Braylo signature, the headshot and the fonts in `site/_shared` are not under the MIT license.
+Code: MIT ([LICENSE](../LICENSE)). Word list: CC BY 4.0. Data sources: [NOTICE.md](NOTICE.md). `page.html` is the live page. Its shared style files live on ppl.braylo.si.
