@@ -105,10 +105,16 @@ def auc(pos, neg):
     return (rank_sum - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
 
 
-def fit(vs, labelled, seed):
-    """Weights from the 80% train verses of one split, and the masked scores of its 20% test verses."""
-    train = [(i, y) for i, y in labelled if y is not None and not is_test(i, seed)]
-    test = [(i, y) for i, y in labelled if y is not None and is_test(i, seed)]
+def fit(vs, labelled, seed, held_out=None):
+    """Weights from the 80% train verses of one split, and the masked scores of its 20% test verses.
+
+    held_out(i) replaces the split rule when it is given (scripts/belief_controls.py)."""
+    if held_out is None:
+        def held_out(i):
+            return is_test(i, seed)
+
+    train = [(i, y) for i, y in labelled if y is not None and not held_out(i)]
+    test = [(i, y) for i, y in labelled if y is not None and held_out(i)]
     cb, cf = {}, {}
     for i, y in train:
         for t in features(vs[i][3]):

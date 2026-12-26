@@ -96,6 +96,30 @@ The weight of a word is:
 
 AUC 0.81 means: take 1 Belief verse and 1 Fear verse at random. The Belief verse gets the higher score about 81 times in 100.
 
+### Controls: Testament and book
+
+Most Belief verses with a label are in the New Testament (599 of 1,061). Most Fear verses are in the Old Testament (397 of 518).
+So part of the AUC can come from the Testament and not from Belief or Fear. These controls measure that.
+Command: `python3 scripts/belief_controls.py` (writes `results/belief_controls.json`; `--check` runs it again).
+
+| Control | AUC | Belief, Fear verses in the test |
+|---|---|---|
+| Split 777, 95% interval | 0.7793 to 0.8797 | 222, 115 |
+| "Is the verse in the New Testament?" alone, no words read, split 777 | 0.7108 | 222, 115 |
+| The same question, all labelled verses | 0.6655 | 1,061, 518 |
+| Split 777, Old Testament verses only | 0.7867 | 84, 92 |
+| Split 777, New Testament verses only | 0.8034 | 138, 23 |
+| Train on the Old Testament, test on the New | 0.7177 | 599, 121 |
+| Train on the New Testament, test on the Old | 0.6707 | 462, 397 |
+| 10 splits, 13 whole books held out | mean 0.7937 (0.7245 to 0.8314) | changes per split |
+| 10 splits, whole books held out by the hash rule | mean 0.7654 (0.7012 to 0.8124) | changes per split |
+
+- Old Testament = books 1 to 39. New Testament = books 40 to 66. The anchor words are removed from each test verse.
+- 13 whole books: `random.Random(seed).sample(range(1, 67), 13)`, seeds 1 to 10. Hash rule: `sha256("<seed>:<book>") mod 5 == 0`, seeds 1 to 10.
+- Interval: 2,000 bootstrap resamples, `random.Random(777)`. Belief and Fear verses are drawn separately.
+- The score still separates Belief from Fear inside each Testament. It gets weaker when it learns on 1 Testament and is tested on the other: both values are below the 0.80 bar.
+- The means of the whole-book splits are also below 0.80. The random verse split puts verses of the same book in both parts, which can raise its AUC.
+
 ## 7. Limits
 
 - The test is on KJV verses. There is no test yet on modern text or on AI replies.
@@ -113,7 +137,9 @@ AUC 0.81 means: take 1 Belief verse and 1 Fear verse at random. The Belief verse
 | `ppl/belief.py` | Python scorer (reference) |
 | `js/ppl-belief.js` | JavaScript port, 0 dependencies |
 | `scripts/build_belief_weights.py` | builds weights and counts; `--eval`; `--fixture` |
+| `scripts/belief_controls.py` | Testament and book controls; writes `results/belief_controls.json`; `--check` |
 | `data/kjv.txt` | KJV source text |
 | `data/belief_weights.json` | weights, counts, AUC |
 | `tests/test_belief.py` | 8 tests |
+| `tests/test_belief_controls.py` | 1 test: a fresh run equals the saved controls |
 | `js/belief.test.js` | JS matches Python on 500 verses |

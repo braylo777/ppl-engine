@@ -19,6 +19,15 @@ The scale has a level 1, for a quote of Jesus' own words as one with the Father.
 
 ## How the values were made
 - 4,500 words were scored directly by 2 separate readings of 1 AI model family, Claude ([prompt](reader-prompt.txt)).
+- The 4,500 words are not a random sample of English. The `cell` column of `data/labels-4500.csv` names the group of each word:
+
+| Cell | Words | Words with a label above 0 |
+|---|---|---|
+| NEAR | 3,000 | 708 |
+| COMMON | 1,000 | 22 |
+| REST | 484 | 12 |
+| CHECK | 16 | 12 |
+
 - The other 64,347 values are predicted from those words with word vectors ([model.py](model.py)).
 - Each row says `labeled` or `predicted`, and gives a low and a high value.
 
@@ -32,6 +41,15 @@ All word tests compare the model with AI labels, not with people.
 | Right order among faith words (Spearman) | 0.519 | 0.50 |
 | Mean error, all 900 unseen words | 0.076 | 0.10 or less |
 | Mean error, words with a label of 0.50 or more | 0.172 | 0.25 or less |
+| Control: mean error if every word gets 0, 900 words (model: 0.0756) | 0.0746 | none |
+| Control: 95% interval of the AUC, 900 words | 0.884 to 0.942 | none |
+| Control: 95% interval of the Spearman, 152 faith words | 0.402 to 0.619 | none |
+| Control: AUC inside a cell | NEAR 0.920 (140 faith words of 600), COMMON 0.688 (7 faith words of 200) | none |
+
+- **On the mean error of all 900 words, the model does not beat the answer 0.** Most of these words have the label 0.
+- On words with a label of 0.50 or more, the model does better: 0.172 against 0.518 for the answer 0.
+- The low ends of the 2 intervals are below the bars (0.90 and 0.50). COMMON has only 7 faith words, so its AUC is not exact.
+- The intervals use 2,000 bootstrap resamples, seed 777. The controls were added after the test, so they have no bar. Command: `python3 tests/test_words.py`.
 
 This is the second word model. The first one failed its test. The 900 test words were the same in both rounds, and the word question, the model and some bars were changed after the first fail. Read these results with that in mind.
 

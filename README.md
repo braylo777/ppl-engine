@@ -21,21 +21,23 @@ This repository was split out of [EAW](https://github.com/braylo777/eaw-benchmar
 |---|---|---|
 | Simulation trials | 25,200,000 | `cd rust && cargo run --release --bin montecarlo` |
 | False-pass of the scoring engine | 56.0% [55.8%, 56.1%] | `cd rust && cargo run --release --bin montecarlo` |
-| Tests (all passing) | 76 (54 Rust, 14 Python, 8 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
+| Tests (all passing) | 88 (55 Rust, 21 Python, 12 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
 | JS Belief score vs Python | 500 KJV verses match | `node js/belief.test.js` |
-| JS port vs Python engine | 12,627 checks match (1,800 reference rows) | `node js/parity.test.js` |
+| JS port vs Python engine | 12,633 checks match (1,800 reference rows) | `node js/parity.test.js` |
 
 ## PPL-3.0: Belief score (2026-12-11)
 Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchored on the King James Version.
 - The 26 letters form 12,546 different words in the KJV (789,645 words, 3,220,637 letters).
 - Held-out test on KJV verses with the anchor words removed: AUC 0.8329 on split 777; mean 0.8072 (sd 0.0236) on 20 other splits (`python3 scripts/build_belief_weights.py --eval`).
+- Testament and book controls: the AUC is 0.7867 inside the Old Testament and 0.8034 inside the New. It falls to 0.7177 and 0.6707 when the score learns on 1 Testament and is tested on the other (`python3 scripts/belief_controls.py --check`).
 - The JavaScript port matches Python on 500 verses (`node js/belief.test.js`).
 - The score measures closeness to Scripture. It is not a fact check. Spec: [docs/PPL-3.0-spec.md](docs/PPL-3.0-spec.md).
 
 ## Word library: Spiritual Equity Model (2026-12-24)
 **UNTESTED: AI gave these values and no person has checked them yet.** 68,847 English words, each with a value from 0 (everyday talk) to 0.75 (credit to God).
 - Search it: **[ppl.braylo.si/words](https://ppl.braylo.si/words)**. Data, scale, results and failed tests: [words/](words/README.md).
-- 4 tests check the data and the page: `python3 -m pytest tests/test_words.py`.
+- 5 tests check the data, the controls and the page: `python3 -m pytest tests/test_words.py`.
+- On the mean error of all 900 test words, the model does not beat the answer 0 (0.0756 against 0.0746). On words at 0.50 or more it does (0.172 against 0.518).
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
 
 ## Layout
@@ -44,7 +46,8 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
 - `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` the scorer used on the paper (ppl.braylo.si)
-- `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `results/` saved outputs
+- `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `scripts/belief_controls.py` Belief score controls · `results/` saved outputs
+- `docs/PPL-3.0-spec.md` Belief score spec · [docs/related-work.md](docs/related-work.md) outside papers and how this work differs
 
 ## Run
 ```bash
@@ -53,4 +56,4 @@ pip install -r requirements.txt && python3 -m pytest tests
 ```
 
 ## License
-MIT. Cite the EAW repository's `CITATION.cff` for the paper.
+MIT. Cite this repository's `CITATION.cff` for the paper.
