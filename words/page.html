@@ -114,8 +114,13 @@
 <tr><th scope="row">Right order among faith words (Spearman)</th><td class=n>0.519</td><td class=n>≥ 0.50</td><td><span class="kind">Passed</span></td></tr>
 <tr><th scope="row">Mean error, all 900 words</th><td class=n>0.076</td><td class=n>≤ 0.10</td><td><span class="kind">Passed</span></td></tr>
 <tr><th scope="row">Mean error, words at 0.50 or more</th><td class=n>0.172</td><td class=n>≤ 0.25</td><td><span class="kind">Passed</span></td></tr>
+<tr><th scope="row">Mean error if every word gets 0 (model: 0.0756)</th><td class=n>0.0746</td><td class=n>—</td><td><span class="kind">Control</span></td></tr>
+<tr><th scope="row">95% interval of the AUC, 900 words</th><td class=n>0.884 to 0.942</td><td class=n>—</td><td><span class="kind">Control</span></td></tr>
+<tr><th scope="row">95% interval of the Spearman, 152 faith words</th><td class=n>0.402 to 0.619</td><td class=n>—</td><td><span class="kind">Control</span></td></tr>
+<tr><th scope="row">AUC in 2 word groups: NEAR (140 faith words of 600), COMMON (7 of 200)</th><td class=n>0.920, 0.688</td><td class=n>—</td><td><span class="kind">Control</span></td></tr>
 <tr><th scope="row">3 people rate 100 words</th><td class=n>—</td><td class=n>4 bars</td><td><span class="kind">Not done</span></td></tr>
 </tbody></table></div>
+      <p>The answer 0 for every word has a lower mean error than the model, because most test words have the score 0. On words at 0.50 or more the model does better: 0.172 against 0.518. The low ends of the 2 intervals are below the bars. The controls were added after the test, so they have no bar.</p>
       <div class="table-wrap" role="region" aria-label="Table 3, scrollable" tabindex="0"><table class="data"><caption><b>Table 3</b>Tests on whole sentences. The first 2 rows are the small sentence model, the last row is Claude.</caption><thead><tr><th scope="col">Test</th><th scope="col" class=n>Result</th><th scope="col" class=n>Bar</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><th scope="row">Everyday lines scored too high, real speech</th><td class=n>10.8%</td><td class=n>≤ 3%</td><td><span class="kind is-primary">Failed</span></td></tr>
 <tr><th scope="row">Order match with 1 person, 40 lines</th><td class=n>0.46</td><td class=n>≥ 0.64</td><td><span class="kind is-primary">Failed</span></td></tr>
