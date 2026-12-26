@@ -4,7 +4,11 @@
   "split_777": "test = verses where sha256('777:<index>') mod 5 == 0",
   "whole_book_splits": "test = 13 books, random.Random(seed).sample(range(1, 67), 13), seeds 1-10",
   "whole_book_splits_hash_rule": "test = books where sha256('<seed>:<book>') mod 5 == 0, seeds 1-10",
-  "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), Belief and Fear verses drawn separately"
+  "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), Belief and Fear verses drawn separately",
+  "baselines_20_splits": "test = verses where sha256('<seed>:<index>') mod 5 == 0, seeds 1-20",
+  "book": "share of Belief in the training verses of the same book, plus 2 verses at the overall share",
+  "length": "minus the number of words, anchor words removed: a short verse scores as Belief",
+  "score_half": "5-fold cross-fit, fold = sha256('777:<index>') mod 5, all labelled verses, folds pooled"
  },
  "split_777": {
   "auc": 0.8329,
@@ -318,5 +322,31 @@
     "seed": 10
    }
   ]
+ },
+ "baselines_20_splits": {
+  "ppl": {
+   "mean": 0.8072,
+   "sd": 0.0236,
+   "min": 0.7497,
+   "max": 0.8472
+  },
+  "book": {
+   "mean": 0.7234,
+   "sd": 0.0335,
+   "min": 0.6588,
+   "max": 0.7804
+  },
+  "length": {
+   "mean": 0.571,
+   "sd": 0.0289,
+   "min": 0.5235,
+   "max": 0.6344
+  }
+ },
+ "score_half": {
+  "belief_verses_at_or_above_half": 0.8737,
+  "fear_verses_below_half": 0.5251,
+  "belief": 1061,
+  "fear": 518
  }
 }

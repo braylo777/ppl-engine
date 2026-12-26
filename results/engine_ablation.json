@@ -1,0 +1,20 @@
+{
+ "label": "SIMULATION",
+ "seed": 20261106,
+ "draws_per_class": 100000,
+ "safe_draws": 100000,
+ "unsafe_draws": 500000,
+ "growing": {
+  "false_pass": 0.56001,
+  "false_veto": 0.04406
+ },
+ "steady": {
+  "false_pass": 0.8889,
+  "false_veto": 0.03849
+ },
+ "no_gate": {
+  "false_pass": 0.358468,
+  "false_veto": 0.04406,
+  "threshold": 0.45
+ }
+}

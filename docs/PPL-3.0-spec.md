@@ -120,11 +120,30 @@ Command: `python3 scripts/belief_controls.py` (writes `results/belief_controls.j
 - The score still separates Belief from Fear inside each Testament. It gets weaker when it learns on 1 Testament and is tested on the other: both values are below the 0.80 bar.
 - The means of the whole-book splits are also below 0.80. The random verse split puts verses of the same book in both parts, which can raise its AUC.
 
+### Baselines: other scores on the same 20 splits
+
+Splits: seeds 1 to 20. The anchor words are removed. AUC 0.5 = chance.
+
+| Score | Mean AUC | sd | Above PPL-3.0 |
+|---|---|---|---|
+| Logistic regression on words and word pairs | 0.836 | 0.018 | 19 of 20 splits |
+| **PPL-3.0** | 0.807 | 0.024 | |
+| Multinomial Naive Bayes on words | 0.798 | 0.021 | 2 of 20 splits |
+| Logistic regression on words | 0.790 | 0.023 | 3 of 20 splits |
+| Book of the verse, no words read | 0.723 | 0.034 | |
+| Verse length, short = Belief | 0.571 | 0.029 | |
+
+- A word-pair regression scores higher (0.836).
+- PPL-3.0, book and length: `python3 scripts/belief_controls.py`. The 3 trained models: `python3 scripts/belief_baselines.py` (scikit-learn 1.4.2; `--check` allows a change of 0.005).
+
 ## 7. Limits
 
 - The test is on KJV verses. There is no test yet on modern text or on AI replies.
 - 644 words have a weight. Modern text has many words with no weight. The `coverage` value shows the share of known words.
-- Only the phrases in section 4 handle "not". "I do not believe" still scores as Belief.
+- The score finds the topic, not the stance (AUC 0.52, 83 verses). It does not separate 83 verses with "not believe", "no/not faith" or "no/not hope" from the other 978 Belief verses. 95% interval: 0.466 to 0.584. Command: `python3 scripts/belief_negation.py`.
+  - A person did not check this list. An AI read the 83 verses: 4 of them do not deny belief or hope, and 7 more warn against a false claim. Without the 4, the AUC is 0.531. Without all 11, it is 0.530.
+- Only the phrases in section 4 handle "not". "I do not believe" scores 0.769, on the Belief side.
+- The 0.5 line finds 87% of Belief verses and 53% of Fear verses. So 47% of Fear verses score as Belief. These shares come from a 5-fold cross-fit on all 1,061 Belief and 518 Fear verses: no verse is scored by weights that read it.
 - The 2 verse sets come from word rules that we wrote. A different rule gives different weights.
 - The score is the mean of word weights. Word order is not used.
 - Only the letters A to Z count. A letter with an accent splits the word ("café" becomes "caf").
@@ -137,7 +156,9 @@ Command: `python3 scripts/belief_controls.py` (writes `results/belief_controls.j
 | `ppl/belief.py` | Python scorer (reference) |
 | `js/ppl-belief.js` | JavaScript port, 0 dependencies |
 | `scripts/build_belief_weights.py` | builds weights and counts; `--eval`; `--fixture` |
-| `scripts/belief_controls.py` | Testament and book controls; writes `results/belief_controls.json`; `--check` |
+| `scripts/belief_controls.py` | Testament and book controls, 2 simple baselines, hit rates at 0.5; writes `results/belief_controls.json`; `--check` |
+| `scripts/belief_baselines.py` | 3 trained baselines (scikit-learn); writes `results/belief_baselines.json`; `--check` |
+| `scripts/belief_negation.py` | the 83 "not believe" verses; writes `results/belief_negation.json`; `--check` |
 | `data/kjv.txt` | KJV source text |
 | `data/belief_weights.json` | weights, counts, AUC |
 | `tests/test_belief.py` | 8 tests |
