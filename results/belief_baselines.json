@@ -1,0 +1,33 @@
+{
+ "scikit_learn": "1.4.2",
+ "rules": {
+  "splits": "test = verses where sha256('<seed>:<index>') mod 5 == 0, seeds 1-20",
+  "text": "anchor words removed from training and test verses; words and pairs with >= 2 verses",
+  "word_pairs": "logistic regression, C = 3, on TF-IDF of words and word pairs",
+  "naive_bayes": "multinomial Naive Bayes on word presence",
+  "words": "logistic regression, C = 0.3, on word presence"
+ },
+ "auc_20_splits": {
+  "word_pairs": {
+   "mean": 0.836,
+   "sd": 0.0184,
+   "min": 0.7993,
+   "max": 0.8774,
+   "splits_above_ppl": 19
+  },
+  "naive_bayes": {
+   "mean": 0.7977,
+   "sd": 0.0215,
+   "min": 0.7459,
+   "max": 0.8444,
+   "splits_above_ppl": 2
+  },
+  "words": {
+   "mean": 0.7904,
+   "sd": 0.0231,
+   "min": 0.7557,
+   "max": 0.8451,
+   "splits_above_ppl": 3
+  }
+ }
+}

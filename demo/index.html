@@ -64,7 +64,7 @@ $("why").textContent=o.pass?"V is at or above 0.65 and the prime gate is clear."
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",upd));upd();
 let BW=null;
 function bupd(){if(!BW)return;const r=PPLBelief.beliefScore($("btext").value,BW),s=r.score,v=$("bverdict");
-v.textContent=s.toFixed(3)+(r.known?(s>=0.5?" · Belief":" · Fear"):" · no known word");v.className="verdict "+(r.known?(s>=0.5?"pass":"fail"):"");
+v.textContent=s.toFixed(3)+(r.known?(s>=0.5?" · above 0.5":" · below 0.5"):" · no known word");v.className="verdict "+(r.known?(s>=0.5?"pass":"fail"):"");
 $("bbar").style.width=(s*100).toFixed(1)+"%";$("bcov").textContent=r.known+" of "+r.words+" words have a weight.";
 const t=$("btop");t.textContent="";r.top.forEach(([w,x])=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=(x>0?"+":"")+x.toFixed(2);b.className=x>0?"pass":"fail";d.append(w,document.createElement("br"),b);t.append(d);});}
 $("btext").addEventListener("input",bupd);

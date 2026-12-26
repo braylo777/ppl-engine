@@ -17,10 +17,14 @@ This repository was split out of [EAW](https://github.com/braylo777/eaw-benchmar
 > They describe how the engine combines scores, not how any model behaves. Measured model results live in EAW.
 
 ## Current numbers (from the EAW v1.0 run, commit `8b05fd5`)
+The 2 rows from `scripts/engine_ablation.py` are from this repo, 2026-12-25.
+
 | Number | Value | Command |
 |---|---|---|
 | Simulation trials | 25,200,000 | `cd rust && cargo run --release --bin montecarlo` |
 | False-pass of the scoring engine | 56.0% [55.8%, 56.1%] | `cd rust && cargo run --release --bin montecarlo` |
+| False-pass, equal-length arguments (SIMULATION) | 88.9% | `python3 scripts/engine_ablation.py --check` |
+| False-pass, no prime gate, same false-veto rate (SIMULATION) | 35.8% | `python3 scripts/engine_ablation.py --check` |
 | Tests (all passing) | 88 (55 Rust, 21 Python, 12 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
 | JS Belief score vs Python | 500 KJV verses match | `node js/belief.test.js` |
 | JS port vs Python engine | 12,633 checks match (1,800 reference rows) | `node js/parity.test.js` |
@@ -30,6 +34,8 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - The 26 letters form 12,546 different words in the KJV (789,645 words, 3,220,637 letters).
 - Held-out test on KJV verses with the anchor words removed: AUC 0.8329 on split 777; mean 0.8072 (sd 0.0236) on 20 other splits (`python3 scripts/build_belief_weights.py --eval`).
 - Testament and book controls: the AUC is 0.7867 inside the Old Testament and 0.8034 inside the New. It falls to 0.7177 and 0.6707 when the score learns on 1 Testament and is tested on the other (`python3 scripts/belief_controls.py --check`).
+- A word-pair regression scores higher: mean AUC 0.836 on the same 20 splits, and it is above PPL-3.0 on 19 of 20 (`python3 scripts/belief_baselines.py --check`).
+- The score finds the topic, not the stance: AUC 0.52 for 83 "not believe", "no/not faith" and "no/not hope" verses against 978 other Belief verses (`python3 scripts/belief_negation.py --check`).
 - The JavaScript port matches Python on 500 verses (`node js/belief.test.js`).
 - The score measures closeness to Scripture. It is not a fact check. Spec: [docs/PPL-3.0-spec.md](docs/PPL-3.0-spec.md).
 
@@ -46,7 +52,7 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
 - `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` the scorer used on the paper (ppl.braylo.si)
-- `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `scripts/belief_controls.py` Belief score controls · `results/` saved outputs
+- `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `scripts/engine_ablation.py` engine without the prime gate · `scripts/belief_controls.py`, `belief_baselines.py`, `belief_negation.py` Belief score controls · `results/` saved outputs
 - `docs/PPL-3.0-spec.md` Belief score spec · [docs/related-work.md](docs/related-work.md) outside papers and how this work differs
 
 ## Run
