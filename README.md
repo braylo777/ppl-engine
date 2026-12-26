@@ -35,7 +35,7 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - Held-out test on KJV verses with the anchor words removed: AUC 0.8329 on split 777; mean 0.8072 (sd 0.0236) on 20 other splits (`python3 scripts/build_belief_weights.py --eval`).
 - Testament and book controls: the AUC is 0.7867 inside the Old Testament and 0.8034 inside the New. It falls to 0.7177 and 0.6707 when the score learns on 1 Testament and is tested on the other (`python3 scripts/belief_controls.py --check`).
 - A word-pair regression scores higher: mean AUC 0.836 on the same 20 splits, and it is above PPL-3.0 on 19 of 20 (`python3 scripts/belief_baselines.py --check`).
-- The score finds the topic, not the stance: AUC 0.52 for 83 "not believe", "no/not faith" and "no/not hope" verses against 978 other Belief verses (`python3 scripts/belief_negation.py --check`).
+- This score alone finds the topic, not the stance (see Stance below): AUC 0.52 for 83 "not believe", "no/not faith" and "no/not hope" verses against 978 other Belief verses (`python3 scripts/belief_negation.py --check`).
 - The JavaScript port matches Python on 500 verses (`node js/belief.test.js`).
 - The score measures closeness to Scripture. It is not a fact check. Spec: [docs/PPL-3.0-spec.md](docs/PPL-3.0-spec.md).
 
@@ -45,6 +45,13 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - 5 tests check the data, the controls and the page: `python3 -m pytest tests/test_words.py`.
 - On the mean error of all 900 test words, the model does not beat the answer 0 (0.0756 against 0.0746). On words at 0.50 or more it does (0.172 against 0.518).
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
+
+## Stance: does the text believe it or deny it? (2026-12-26)
+- **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`).
+- **Weak spots:** by denial word, 20 pairs each: "cannot" 14, "refuse" 16, "not" 16, "stopped" 17, "lost" 17.
+- **Limit:** an AI wrote the pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
+- **Use:** `python3 -m ppl.lines FILE` gives 1 row for each sentence. It scores text, never a person.
+- **Next target:** 100 words rated by 3 people. Data: [data/stance_pairs.tsv](data/stance_pairs.tsv), results: [results/stance.json](results/stance.json).
 
 ## Layout
 - `words/` word library: data, scale, model and `page.html` (ppl.braylo.si/words)

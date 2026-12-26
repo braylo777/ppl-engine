@@ -1,0 +1,21 @@
+sentence	belief	stance	known	known_words	denied	denied_clause_words
+I trust the bridge.	0.8092	0.8092	3	i trust the	n	
+I do not trust the bridge.	0.7219	0.2496	5	i do not trust the	y	i do trust the
+The boat has a blue sail.	0.5251	0.5251	2	the a	n	
+Qwerty zxcvb.	no number	no number	0		n	
+They have hope.	0.7887	0.7887	3	they have hope	n	
+They have no hope.	0.7363	0.2113	4	they have no hope	y	they have hope
+Fear not.	0.9761	0.9761	1	fearnot	n	
+The people feared the storm.	0.2192	0.2192	4	the people feared the	n	
+We never lost hope.	0.8123	0.8123	3	we never hope	n	
+He believed not the letter.	0.7627	0.1923	4	he believed not the	y	he believed the
+The clock works, but I doubt the clock.	0.4836	0.1908	6	the works but i doubt the	y	i trust the
+She can't believe the news.	0.7783	0.2217	4	she can believe the	y	she can believe the
+The fear of the LORD is wisdom.	0.7915	0.7915	4	the fearlord is wisdom	n	
+The crew stopped trusting the map.	0.5032	0.1995	2	the the	y	the trust the
+Bread and salt are on the table.	0.5230	0.5230	5	bread and are on the	n	
+The door is open.	0.5792	0.5792	2	the is	n	
+Who believes the report?	0.5002	0.5002	3	who the report	n	
+He walked home without faith.	0.8087	0.0791	3	he without faith	y	he faith
+I trust the bridge, not the ladder.	0.7196	0.7196	5	i trust the not the	n	
+The king refused to believe the messenger.	0.6704	0.3296	5	the king to believe the	y	the king to believe the
