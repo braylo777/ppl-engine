@@ -1,0 +1,201 @@
+id	form	affirm	deny
+001	not	I trust the new schedule.	I do not trust the new schedule.
+002	not	We are confident that the roof will survive another winter.	We are not confident that the roof will survive another winter.
+003	not	After a long lunch and two calls with the bank, she said she believed the loan offer.	After a long lunch and two calls with the bank, she said she did not believe the loan offer.
+004	not	The investors have faith in the second product line.	The investors do not have faith in the second product line.
+005	not	The bus was late again, but I am hopeful about the interview.	The bus was late again, but I am not hopeful about the interview.
+006	not	My doctor is sure the new diet will help my blood pressure.	My doctor is not sure the new diet will help my blood pressure.
+007	not	Is the goalkeeper ready? The coach believes so.	Is the goalkeeper ready? The coach does not believe so.
+008	not	Of all the apps on my phone, the banking one is the one I trust.	Of all the apps on my phone, the banking one is the one I do not trust.
+009	not	They believe in God and say so openly.	They do not believe in God and say so openly.
+010	not	It is fair to say that the nurses on the night shift have confidence in the new alarm system.	It is fair to say that the nurses on the night shift do not have confidence in the new alarm system.
+011	not	Dinner was cold and the lights kept flickering, yet my aunt was convinced that the house was safe.	Dinner was cold and the lights kept flickering, yet my aunt was not convinced that the house was safe.
+012	not	Trusting the forecast, the crew left at dawn.	Not trusting the forecast, the crew left at dawn.
+013	not	Whether prices rise or fall next year, the board is relying on the reserve fund.	Whether prices rise or fall next year, the board is not relying on the reserve fund.
+014	not	The players were counting on a late goal.	The players were not counting on a late goal.
+015	not	What the mechanic told us about the brakes is, in my view, believable.	What the mechanic told us about the brakes is, in my view, not believable.
+016	not	You should put your trust in that password manager.	You should not put your trust in that password manager.
+017	not	Our landlord, who painted the hall last spring, is someone I would trust with a spare key.	Our landlord, who painted the hall last spring, is someone I would not trust with a spare key.
+018	not	He prays each morning, and he is certain that someone hears him.	He prays each morning, and he is not certain that someone hears him.
+019	not	Most voters in the survey said the count was one they could trust.	Most voters in the survey said the count was one they could not trust.
+020	not	The engineers hope to save the old server, and the manager knows it.	The engineers do not hope to save the old server, and the manager knows it.
+021	never	I always trusted that ladder.	I never trusted that ladder.
+022	never	She has always believed in luck.	She has never believed in luck.
+023	never	The team always had faith in the old playbook.	The team never had faith in the old playbook.
+024	never	We moved here for the schools, and my father always believed the town would grow.	We moved here for the schools, and my father never believed the town would grow.
+025	never	Investors were always confident about the overseas branch.	Investors were never confident about the overseas branch.
+026	never	In ten years of marriage, he has always trusted her driving.	In ten years of marriage, he has never trusted her driving.
+027	never	My grandmother kept her savings close to home, and she always trusted the banks.	My grandmother kept her savings close to home, and she never trusted the banks.
+028	never	The garden looks lovely this year, though I was always hopeful about the roses.	The garden looks lovely this year, though I was never hopeful about the roses.
+029	never	I will trust a free trial again.	I will never trust a free trial again.
+030	never	Even as a child in the front pew, I believed what the preacher said about heaven.	Even as a child in the front pew, I never believed what the preacher said about heaven.
+031	never	The union often expressed confidence in the pension managers.	The union never expressed confidence in the pension managers.
+032	never	Looking back at the season, I think the fans really believed we could win away from home.	Looking back at the season, I think the fans never really believed we could win away from home.
+033	never	The pilots trusted the backup sensor, and the report says why.	The pilots never trusted the backup sensor, and the report says why.
+034	never	At every stage of the treatment, my brother was sure that he would walk again.	At every stage of the treatment, my brother was never sure that he would walk again.
+035	never	He would put his faith in a machine.	He would never put his faith in a machine.
+036	never	The kids ate all the cake, and their mother believed the story about the dog.	The kids ate all the cake, and their mother never believed the story about the dog.
+037	never	Our accountant has relied on that software for the year-end figures.	Our accountant has never relied on that software for the year-end figures.
+038	never	When the first offer came in, the sellers were convinced it was real.	When the first offer came in, the sellers were never convinced it was real.
+039	never	Hope came easily to the people in that waiting room.	Hope never came easily to the people in that waiting room.
+040	never	You can tell from her letters that she trusted the lawyer who handled the estate.	You can tell from her letters that she never trusted the lawyer who handled the estate.
+041	no	I have full confidence in this budget.	I have no confidence in this budget.
+042	no	There is hope for the merger.	There is no hope for the merger.
+043	no	She has great faith in horoscopes.	She has no faith in horoscopes.
+044	no	The workers put real trust in the new safety officer.	The workers put no trust in the new safety officer.
+045	no	We changed the tires on Monday, and I have some hope that the car will pass inspection.	We changed the tires on Monday, and I have no hope that the car will pass inspection.
+046	no	The committee sees good reason to believe the sales numbers.	The committee sees no reason to believe the sales numbers.
+047	no	Between my sister and her old roommate there is a lot of trust.	Between my sister and her old roommate there is no trust.
+048	no	He told the reporters, with a smile, that he had every confidence in the referee.	He told the reporters, with a smile, that he had no confidence in the referee.
+049	no	Belief in an afterlife plays a part in how they raise their children.	Belief in an afterlife plays no part in how they raise their children.
+050	no	The clinic is clean and the parking is free, but patients have much faith in the test results.	The clinic is clean and the parking is free, but patients have no faith in the test results.
+051	no	Lenders showed strong trust in the start-up after the audit.	Lenders showed no trust in the start-up after the audit.
+052	no	Every analyst on the call believes the launch date.	No analyst on the call believes the launch date.
+053	no	With two minutes left and a player down, the bench had plenty of hope.	With two minutes left and a player down, the bench had no hope.
+054	no	As for the self-driving feature, my wife has complete confidence in it.	As for the self-driving feature, my wife has no confidence in it.
+055	no	My cousin sings in the choir and has a strong belief in miracles.	My cousin sings in the choir and has no belief in miracles.
+056	no	Parents at the school say they have a firm assurance that the bus route is safe.	Parents at the school say they have no assurance that the bus route is safe.
+057	no	Every household in the village trusted the water after the flood.	No household in the village trusted the water after the flood.
+058	no	The deal closes on Friday, the office is half empty, and the staff have real faith in the new owners.	The deal closes on Friday, the office is half empty, and the staff have no faith in the new owners.
+059	no	Give that rumor some credence.	Give that rumor no credence.
+060	no	It rained all weekend, so we stayed in and talked, and I came away with real trust in his promises.	It rained all weekend, so we stayed in and talked, and I came away with no trust in his promises.
+061	cannot	I can trust this map.	I cannot trust this map.
+062	cannot	We can believe the witness.	We cannot believe the witness.
+063	cannot	She can put her faith in another diet plan.	She cannot put her faith in another diet plan.
+064	cannot	The bank can be confident that the borrower will pay.	The bank cannot be confident that the borrower will pay.
+065	cannot	You can count on the night train.	You cannot count on the night train.
+066	cannot	Now that the logs are in, the security team can trust the timeline.	Now that the logs are in, the security team cannot trust the timeline.
+067	cannot	The kitchen is finally finished, and I can believe the final bill.	The kitchen is finally finished, and I cannot believe the final bill.
+068	cannot	A small charity like ours can hope to raise that much by spring.	A small charity like ours cannot hope to raise that much by spring.
+069	cannot	After what happened at the last meeting, the shareholders feel they can rely on the chairman.	After what happened at the last meeting, the shareholders feel they cannot rely on the chairman.
+070	cannot	My uncle reads about religion every night, and he can believe in a loving creator.	My uncle reads about religion every night, and he cannot believe in a loving creator.
+071	cannot	Our scouts say the young striker can be trusted in a big match.	Our scouts say the young striker cannot be trusted in a big match.
+072	cannot	That the battery will last eight hours is something I can believe.	That the battery will last eight hours is something I cannot believe.
+073	cannot	Tenants can have confidence in a lift that is this old.	Tenants cannot have confidence in a lift that is this old.
+074	cannot	He can bring himself to trust his stepfather.	He cannot bring himself to trust his stepfather.
+075	cannot	The museum was crowded, the guide spoke fast, and I can be sure that what I heard was true.	The museum was crowded, the guide spoke fast, and I cannot be sure that what I heard was true.
+076	cannot	Can the recovery last? Economists say they can be certain of it.	Can the recovery last? Economists say they cannot be certain of it.
+077	cannot	With my knee in this state, I can place much hope in the spring marathon.	With my knee in this state, I cannot place much hope in the spring marathon.
+078	cannot	Users can trust a chatbot with their medical history, the report concludes.	Users cannot trust a chatbot with their medical history, the report concludes.
+079	cannot	They can depend on the harvest this year.	They cannot depend on the harvest this year.
+080	cannot	The twins have shared a room for years, but their parents can trust them alone with the oven.	The twins have shared a room for years, but their parents cannot trust them alone with the oven.
+081	n't	I trust his memory.	I don't trust his memory.
+082	n't	She believes the weather app.	She doesn't believe the weather app.
+083	n't	We were confident in the backup plan.	We weren't confident in the backup plan.
+084	n't	The investors are convinced by the forecast.	The investors aren't convinced by the forecast.
+085	n't	My parents would trust an online pharmacy.	My parents wouldn't trust an online pharmacy.
+086	n't	The hotel was fine, but I believed the reviews about the beach.	The hotel was fine, but I didn't believe the reviews about the beach.
+087	n't	He has had much faith in the transfer window.	He hasn't had much faith in the transfer window.
+088	n't	If you ask the drivers, they'll say the new route is one they believe in.	If you ask the drivers, they'll say the new route is one they don't believe in.
+089	n't	It's a pretty church, and my husband goes with me, but he believes in prayer.	It's a pretty church, and my husband goes with me, but he doesn't believe in prayer.
+090	n't	The team was sure the patch would hold over the weekend.	The team wasn't sure the patch would hold over the weekend.
+091	n't	You can trust a scale that old.	You can't trust a scale that old.
+092	n't	Honestly, after three surgeries and a year of therapy, I was hopeful about my shoulder.	Honestly, after three surgeries and a year of therapy, I wasn't hopeful about my shoulder.
+093	n't	The suppliers have trusted us since the late payment in March.	The suppliers haven't trusted us since the late payment in March.
+094	n't	Would I lend him money? I'd say he is somebody I trust with cash.	Would I lend him money? I'd say he isn't somebody I trust with cash.
+095	n't	Teachers here have been counting on the grant.	Teachers here haven't been counting on the grant.
+096	n't	My daughter plays chess on Tuesdays, and her coach thinks she should trust her first instinct.	My daughter plays chess on Tuesdays, and her coach thinks she shouldn't trust her first instinct.
+097	n't	What the salesman said about the engine was something my mother could believe.	What the salesman said about the engine was something my mother couldn't believe.
+098	n't	The city had confidence in the bridge even before the inspection.	The city didn't have confidence in the bridge even before the inspection.
+099	n't	Do they think the vaccine works? Most of my neighbors do believe it.	Do they think the vaccine works? Most of my neighbors don't believe it.
+100	n't	The new hires will rely on the handbook, whatever the manager tells them.	The new hires won't rely on the handbook, whatever the manager tells them.
+101	without	He signed with confidence.	He signed without confidence.
+102	without	She waits with hope.	She waits without hope.
+103	without	We entered the contract with trust in the other side.	We entered the contract without trust in the other side.
+104	without	The team walked onto the field with real belief in the game plan.	The team walked onto the field without real belief in the game plan.
+105	without	I live with faith, and my friends know it.	I live without faith, and my friends know it.
+106	without	With confidence in the currency, families changed how they saved.	Without confidence in the currency, families changed how they saved.
+107	without	The nurse read the chart twice, trusting the numbers on it.	The nurse read the chart twice without trusting the numbers on it.
+108	without	My brother took the pills for a month, believing they would work.	My brother took the pills for a month without believing they would work.
+109	without	They bought the house in a hurry, and with much faith in the survey.	They bought the house in a hurry, and without much faith in the survey.
+110	without	The founder pitched to forty funds with hope of a single yes.	The founder pitched to forty funds without hope of a single yes.
+111	without	It was a quiet wedding by the lake, and the couple began their life together with trust.	It was a quiet wedding by the lake, and the couple began their life together without trust.
+112	without	Investors who came with confidence in the board voted on Tuesday.	Investors who came without confidence in the board voted on Tuesday.
+113	without	I pressed the update button, sure that my files were safe.	I pressed the update button without being sure that my files were safe.
+114	without	After the injury she trained every day, with belief that she would race again.	After the injury she trained every day, without belief that she would race again.
+115	without	The old man said grace before the meal, but with faith.	The old man said grace before the meal, but without faith.
+116	without	Our department adopted the new tool with trust in the company that built it.	Our department adopted the new tool without trust in the company that built it.
+117	without	You are asking me to vote for a tax plan with confidence in the people who will spend it.	You are asking me to vote for a tax plan without confidence in the people who will spend it.
+118	without	The farmers planted again in April, with hope for rain.	The farmers planted again in April, without hope for rain.
+119	without	Traffic was light and the radio was on, and she drove to the clinic with hope.	Traffic was light and the radio was on, and she drove to the clinic without hope.
+120	without	A marriage with trust changes how a house feels.	A marriage without trust changes how a house feels.
+121	lost	I kept my faith in the coach.	I lost faith in the coach.
+122	lost	She has found hope.	She has lost hope.
+123	lost	The investors gained confidence in the chief executive.	The investors lost confidence in the chief executive.
+124	lost	We have kept our trust in the local paper.	We have lost our trust in the local paper.
+125	lost	During his years abroad, my cousin held on to his belief in God.	During his years abroad, my cousin lost his belief in God.
+126	lost	The lab moved to a bigger building, and the staff grew confident in the project.	The lab moved to a bigger building, and the staff lost confidence in the project.
+127	lost	By the third week of chemotherapy, he had regained hope of a normal summer.	By the third week of chemotherapy, he had lost hope of a normal summer.
+128	lost	Customers kept trust in the brand after the recall.	Customers lost trust in the brand after the recall.
+129	lost	My faith in online dating is alive.	My faith in online dating is lost.
+130	lost	The striker found his belief in front of goal, and everyone in the stadium could see it.	The striker lost his belief in front of goal, and everyone in the stadium could see it.
+131	lost	When the second payment bounced, the landlord kept his patience and his trust in us.	When the second payment bounced, the landlord lost his patience and his trust in us.
+132	lost	The kids are taller now and the dog is gray, and I have kept faith in our little town.	The kids are taller now and the dog is gray, and I have lost faith in our little town.
+133	lost	Trust between the two departments was built during the audit.	Trust between the two departments was lost during the audit.
+134	lost	Savers have renewed confidence in the pound.	Savers have lost confidence in the pound.
+135	lost	What she held on to that year was her confidence as a surgeon.	What she lost that year was her confidence as a surgeon.
+136	lost	The rescue team still had hope at midnight, when the wind changed.	The rescue team lost hope at midnight, when the wind changed.
+137	lost	Many patients in the trial built up trust in the doctors who ran it.	Many patients in the trial lost trust in the doctors who ran it.
+138	lost	I still use the app to find parking, but I have gained faith in its directions.	I still use the app to find parking, but I have lost faith in its directions.
+139	lost	Somewhere between the first draft and the last, the author found her belief in the book.	Somewhere between the first draft and the last, the author lost her belief in the book.
+140	lost	The pilots have won back their confidence in the autopilot.	The pilots have lost their confidence in the autopilot.
+141	stopped	I started trusting the news.	I stopped trusting the news.
+142	stopped	She kept believing in him.	She stopped believing in him.
+143	stopped	We went on hoping for a refund.	We stopped hoping for a refund.
+144	stopped	The team continued to believe in the project after the demo.	The team stopped believing in the project after the demo.
+145	stopped	My son turned nine in June, and he still believes in magic.	My son turned nine in June, and he has stopped believing in magic.
+146	stopped	Investors began relying on the quarterly guidance.	Investors stopped relying on the quarterly guidance.
+147	stopped	At some point last winter, my wife began to have faith in the heating system.	At some point last winter, my wife stopped having faith in the heating system.
+148	stopped	The players still trust each other, and it shows in every pass.	The players have stopped trusting each other, and it shows in every pass.
+149	stopped	After the leak, half the office kept trusting the cloud with their files.	After the leak, half the office stopped trusting the cloud with their files.
+150	stopped	He still goes to the temple with his mother, and he still believes.	He still goes to the temple with his mother, but he has stopped believing.
+151	stopped	The doctors kept hoping for a full recovery.	The doctors stopped hoping for a full recovery.
+152	stopped	Ever since the fees went up, I have been putting my trust in that broker.	Ever since the fees went up, I have stopped putting my trust in that broker.
+153	stopped	The baker on our street retired, the shop is a gym now, and people still count on fresh bread.	The baker on our street retired, the shop is a gym now, and people have stopped counting on fresh bread.
+154	stopped	Her confidence in the team grew the day the captain left.	Her confidence in the team stopped the day the captain left.
+155	stopped	Fans kept believing long before the final whistle.	Fans stopped believing long before the final whistle.
+156	stopped	Why does the committee still trust its own survey?	Why has the committee stopped trusting its own survey?
+157	stopped	When the lender changed the terms, the couple remained confident about the house.	When the lender changed the terms, the couple stopped being confident about the house.
+158	stopped	My grandfather checks the barometer each morning, although he still trusts it.	My grandfather checks the barometer each morning, although he stopped trusting it years ago.
+159	stopped	The volunteers still have faith that the shelter will reopen.	The volunteers have stopped having faith that the shelter will reopen.
+160	stopped	Around the time the tests came back, I began to believe that sleep alone would fix me.	Around the time the tests came back, I stopped believing that sleep alone would fix me.
+161	refuse	I choose to trust that company.	I refuse to trust that company.
+162	refuse	We want to believe the rumor.	We refuse to believe the rumor.
+163	refuse	She is happy to put her faith in a stranger.	She refuses to put her faith in a stranger.
+164	refuse	The investors agree to trust the revised accounts.	The investors refuse to trust the revised accounts.
+165	refuse	My father bought a smartphone at last, and he is willing to trust it with his bank details.	My father bought a smartphone at last, but he refuses to trust it with his bank details.
+166	refuse	The coach is ready to believe that the season can be saved.	The coach refuses to believe that the season can be saved.
+167	refuse	Even now, with the evidence on the table, the jurors are prepared to believe him.	Even now, with the evidence on the table, the jurors refuse to believe him.
+168	refuse	They gladly rely on a single supplier.	They refuse to rely on a single supplier.
+169	refuse	Some patients accept and trust any advice that comes from a screen.	Some patients refuse to trust any advice that comes from a screen.
+170	refuse	The soup is on the stove, the table is set, and I dare to hope that he will come.	The soup is on the stove, the table is set, and I refuse to hope that he will come.
+171	refuse	As a scientist and a skeptic, she is open to belief in a higher power.	As a scientist and a skeptic, she refuses belief in a higher power.
+172	refuse	The mayor said that residents would trust the new water meters.	The mayor said that residents would refuse to trust the new water meters.
+173	refuse	To have confidence in this contract is what our lawyers advise.	To refuse confidence in this contract is what our lawyers advise.
+174	refuse	Older drivers often trust the parking camera.	Older drivers often refuse to trust the parking camera.
+175	refuse	The union leaders met for six hours and came out eager to trust the final offer.	The union leaders met for six hours and refused to trust the final offer.
+176	refuse	My sister forgave him, and she let herself have faith in him again.	My sister forgave him, but she refused to have faith in him again.
+177	refuse	Believe that hard work is enough? I do, and gladly.	Believe that hard work is enough? I refuse, and gladly.
+178	refuse	The board decided on Thursday to place its trust in outside consultants.	The board refused on Thursday to place its trust in outside consultants.
+179	refuse	You keep telling me the cough is nothing, and I am willing to believe it.	You keep telling me the cough is nothing, and I refuse to believe it.
+180	refuse	Half the squad accept the idea that the title is possible and believe in it.	Half the squad refuse to believe in the idea that the title is possible.
+181	doubt	I trust the numbers.	I doubt the numbers.
+182	doubt	She believes his apology.	She doubts his apology.
+183	doubt	We believe the store will open by summer.	We doubt the store will open by summer.
+184	doubt	The team is confident that the deadline is realistic.	The team doubts that the deadline is realistic.
+185	doubt	Investors have growing faith in the turnaround.	Investors have growing doubt about the turnaround.
+186	doubt	The flight was smooth and the food was good, and I trust that our bags made the connection.	The flight was smooth and the food was good, and I doubt that our bags made the connection.
+187	doubt	My neighbor believes that God listens.	My neighbor doubts that God listens.
+188	doubt	Given how tired he looked on Sunday, the trainers are confident he will finish the race.	Given how tired he looked on Sunday, the trainers doubt he will finish the race.
+189	doubt	Faith followed her through the years at the convent.	Doubt followed her through the years at the convent.
+190	doubt	The physiotherapist believes that surgery is the answer.	The physiotherapist doubts that surgery is the answer.
+191	doubt	Whatever the brochure says about returns, my aunt believes it.	Whatever the brochure says about returns, my aunt doubts it.
+192	doubt	Among the engineers, there is wide confidence in the new chip.	Among the engineers, there is wide doubt about the new chip.
+193	doubt	I walked home past the river, thinking about supper, and I felt sure that I had chosen the right career.	I walked home past the river, thinking about supper, and I began to doubt that I had chosen the right career.
+194	doubt	The teachers trust the value of the new exam.	The teachers doubt the value of the new exam.
+195	doubt	He was sure of his own hearing after the concert.	He doubted his own hearing after the concert.
+196	doubt	Will the peace last? People on both sides of the border believe it will.	Will the peace last? People on both sides of the border doubt it.
+197	doubt	Our family has always been close, and yet my mother trusts my reasons for moving.	Our family has always been close, and yet my mother doubts my reasons for moving.
+198	doubt	The auditors expressed confidence in the cash balance.	The auditors expressed doubt about the cash balance.
+199	doubt	That a robot could care for my father is an idea I believe in.	That a robot could care for my father is an idea I doubt.
+200	doubt	Once the smoke cleared and the phones went quiet, the crew trusted their captain.	Once the smoke cleared and the phones went quiet, the crew doubted their captain.
