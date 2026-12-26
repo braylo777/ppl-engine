@@ -1,0 +1,95 @@
+{
+ "rules": {
+  "pair_passes": "stance_score(affirm) > stance_score(deny); a tie fails",
+  "scores": "5-fold cross-fit, fold = sha256('777:<index>') mod 5, anchor words removed, folds pooled",
+  "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), the 2 groups drawn separately",
+  "rule_sees": "all words of the verse, anchor words included",
+  "score_sees": "no anchor word; in a verse with a denied clause, only the words of the denied clauses",
+  "choice_made_on_these_verses": "the score of a verse with a denial comes from its denied clauses. 2 other ways were tried before the pairs were run: turn the whole verse (see turn_whole_verse), pool all clauses (0.71, draft code)"
+ },
+ "targets": {
+  "pairs_right": 160,
+  "auc": 0.8
+ },
+ "main_test_pairs": {
+  "pairs": 200,
+  "right_with_stance_score": 175,
+  "right_with_belief_score": 92,
+  "denials_found_in_denying_sentences": 164,
+  "denials_found_in_affirming_sentences": 0,
+  "right_by_form": {
+   "cannot": "14 of 20",
+   "doubt": "20 of 20",
+   "lost": "17 of 20",
+   "n't": "18 of 20",
+   "never": "19 of 20",
+   "no": "18 of 20",
+   "not": "16 of 20",
+   "refuse": "16 of 20",
+   "stopped": "17 of 20",
+   "without": "20 of 20"
+  },
+  "written_by": "an AI, blind to the rule; not by people",
+  "sha256": "fc1645dd86c4de4280e9af79e0d17f1e0793be36d61066b80d27680d229ad892"
+ },
+ "circular_test_kjv": {
+  "warning": "circular: the pattern that picked the verses and the stance rule look for the same words",
+  "other_belief_verses": 978,
+  "before_belief_score": {
+   "denials": 83,
+   "auc": 0.5235,
+   "interval_95": [
+    0.4661,
+    0.5844
+   ]
+  },
+  "after_stance_score": {
+   "denials": 83,
+   "auc": 0.8757,
+   "interval_95": [
+    0.8318,
+    0.9172
+   ]
+  },
+  "after_without_4_not_denials": {
+   "denials": 79,
+   "auc": 0.8718,
+   "interval_95": [
+    0.8289,
+    0.9138
+   ]
+  },
+  "after_without_4_not_denials_and_7_warnings": {
+   "denials": 72,
+   "auc": 0.8858,
+   "interval_95": [
+    0.8374,
+    0.9273
+   ]
+  },
+  "turn_whole_verse": {
+   "denials": 83,
+   "auc": 0.9215,
+   "interval_95": [
+    0.8939,
+    0.946
+   ]
+  },
+  "rule_alone": {
+   "denials": 83,
+   "auc": 0.9826,
+   "interval_95": [
+    0.9765,
+    0.9882
+   ]
+  },
+  "rule_finds_a_denial": {
+   "in_the_83": 83,
+   "in_the_other_belief_verses": 34
+  },
+  "fear_not_verses": {
+   "verses": 110,
+   "changed": 0
+  }
+ }
+}
