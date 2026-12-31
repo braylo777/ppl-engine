@@ -14,6 +14,7 @@ import stance_eval  # noqa: E402
 from ppl.belief import belief_score, features, load_weights  # noqa: E402
 from ppl.lines import HEAD, rows  # noqa: E402
 from ppl.stance import stance_score, stance_tokens  # noqa: E402
+from ppl.stats import wilson  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "lines20.tsv"
 
@@ -78,6 +79,51 @@ def test_a_denied_clause_is_1_minus_its_belief_score():
     assert abs(denied - (1 - belief_score("I do trust the bridge")["score"])) < 1e-12
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I am not afraid",
+        "I do not fear the storm",
+        "I have no fear of the storm",
+        "I don't fear the storm",
+        "They feared not the storm",
+        "She walked on without fear",
+        "We never feared the ladder",
+        "He is not scared of the ladder",
+        "The crew stopped fearing the ladder",
+    ],
+)
+def test_denied_fear_goes_above_half(text):
+    s = stance_score(text)
+    assert s["denied"] and s["score"] > 0.5 and s["score"] > 1 - s["score"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I am afraid",
+        "I fear the storm",
+        "No doubt I fear the storm",
+        "I do not doubt that I fear the storm",
+        "I am never without fear",
+        "I am not only afraid",
+        "They feared not God",
+        "They feared not the LORD",
+        "There is no fear of God",
+        "I do not fear God",
+        "Fear ye not, neither be afraid",
+        "He is not fearless",
+    ],
+)
+def test_fear_that_is_not_denied_keeps_the_belief_score(text):
+    s = stance_score(text)
+    assert not s["denied"] and s["score"] == belief_score(text)["score"]
+
+
+def test_a_denied_fear_clause_is_1_minus_its_belief_score():
+    assert abs(stance_score("I am not afraid")["score"] - (1 - belief_score("I am afraid")["score"])) < 1e-12
+
+
 def test_the_reach_is_3_words():
     assert stance_tokens("not a b trust")[1]
     assert not stance_tokens("not a b c trust")[1]
@@ -87,6 +133,27 @@ def test_200_blind_pairs(fresh):
     p = fresh["main_test_pairs"]
     assert p["pairs"] == 200 and len(p["right_by_form"]) == 10
     assert p["right_with_stance_score"] >= 160
+
+
+def test_rule_alone_control(fresh):
+    """The rule with no word weights: 0 if it finds a denial, 1 if not."""
+    p = fresh["main_test_pairs"]
+    assert p["rule_alone"] == {"right": 164, "ties": 36, "right_with_ties_as_half": 182.0, "interval_95": [0.7609, 0.8671]}
+    ref = wilson(164, 200)
+    assert p["rule_alone"]["interval_95"] == [round(float(ref["lo"]), 4), round(float(ref["hi"]), 4)]
+    assert (p["ties_with_stance_score"], p["stance_right_with_ties_as_half"]) == (4, 177.0)
+    m = p["mcnemar_stance_against_belief_score"]
+    assert (m["only_stance_right"], m["only_belief_right"]) == (84, 1) and m["exact_p"] < 1e-20
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "The hand-written rule does the work" in readme and "164 right and 36 ties" in readme
+
+
+def test_60_blind_fear_pairs_are_reported_as_found(fresh):
+    f = fresh["fear_test_pairs"]
+    assert f["pairs"] == 60 and len(f["right_by_form"]) == 18
+    assert (f["right_with_stance_score"], f["right_with_belief_score"]) == (36, 23)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "in 36 of 60" in readme and "The Belief score alone gets 23" in readme
 
 
 def test_kjv_denials_and_fear_not(fresh):

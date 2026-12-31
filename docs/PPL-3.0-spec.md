@@ -138,7 +138,7 @@ Splits: seeds 1 to 20. The anchor words are removed. AUC 0.5 = chance.
 
 ## 7. Limits
 
-- The test is on KJV verses. There is no test yet on modern text or on AI replies.
+- The test is on KJV verses. The stance score, which uses these weights, was also tested on 200 + 60 modern sentence pairs written by an AI (`scripts/stance_eval.py`). There is no test yet on modern text by people or on AI replies.
 - 644 words have a weight. Modern text has many words with no weight. The `coverage` value shows the share of known words.
 - The score finds the topic, not the stance (AUC 0.52, 83 verses). It does not separate 83 verses with "not believe", "no/not faith" or "no/not hope" from the other 978 Belief verses. 95% interval: 0.466 to 0.584. Command: `python3 scripts/belief_negation.py`.
   - A person did not check this list. An AI read the 83 verses: 4 of them do not deny belief or hope, and 7 more warn against a false claim. Without the 4, the AUC is 0.531. Without all 11, it is 0.530.

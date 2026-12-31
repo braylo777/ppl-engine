@@ -1,0 +1,61 @@
+id	form	denied	fear
+001	be_not	I am not afraid of the dark hallway.	I am afraid of the dark hallway.
+002	be_not	The new drivers are not nervous about the icy bridge.	The new drivers are nervous about the icy bridge.
+003	be_not	We were not at all worried about the late train.	We were really quite worried about the late train.
+004	contraction	I'm not scared to speak at the team meeting.	I'm scared to speak at the team meeting.
+005	contraction	The kids weren't frightened by the fireworks last night.	The kids were frightened by the fireworks last night.
+006	contraction	She isn't terrified of the big slide anymore.	She is still terrified of the big slide.
+007	contraction	Loud thunder doesn't scare our old dog.	Loud thunder scares our old dog.
+008	contraction	I don't dread Monday mornings at the office.	I dread Monday mornings at the office.
+009	contraction	We didn't panic when the lift stopped between floors.	We panicked when the lift stopped between floors.
+010	contraction	The exam results don't frighten me one bit.	The exam results frighten me quite a bit.
+011	contraction	You won't find me trembling before a job interview.	You will find me trembling before a job interview.
+012	never	I have never been afraid of spiders.	I have always been afraid of spiders.
+013	never	The night shift never feared the empty warehouse.	The night shift always feared the empty warehouse.
+014	never	Never once did the climbers feel scared on the ridge.	More than once the climbers felt scared on the ridge.
+015	never	Flying in small planes has never made me anxious.	Flying in small planes has always made me anxious.
+016	no_noun	I have no fear of deep water.	I have a fear of deep water.
+017	no_noun	There was no panic in the kitchen when the power failed.	There was real panic in the kitchen when the power failed.
+018	no_noun	The interns felt no dread about the final review.	The interns felt some dread about the final review.
+019	no_noun	The crew has zero fear of the coming storm.	The crew has a deep fear of the coming storm.
+020	negative_subject	Nobody at the desk was afraid of the angry caller.	Everybody at the desk was afraid of the angry caller.
+021	negative_subject	No one on the bus looked scared during the skid.	Everyone on the bus looked scared during the skid.
+022	negative_subject	None of the campers were frightened by the owl.	All of the campers were frightened by the owl.
+023	negative_subject	Not one player was terrified of the penalty shootout.	Every last player was terrified of the penalty shootout.
+024	negative_subject	Nothing about the old basement scares me.	Everything about the old basement scares me.
+025	negative_subject	Nothing in that horror film gave us a fright.	Something in that horror film gave us a fright.
+026	neither_nor	Neither my sister nor I am scared of snakes.	Both my sister and I are scared of snakes.
+027	neither_nor	The pilots were neither alarmed nor afraid when the light flashed.	The pilots were both alarmed and afraid when the light flashed.
+028	neither_nor	My brother is not afraid of heights, and neither am I.	My brother is afraid of heights, and so am I.
+029	without	I walked across the rope bridge without fear.	I walked across the rope bridge in fear.
+030	without	She signed the mortgage papers without any trace of anxiety.	She signed the mortgage papers with a clear trace of anxiety.
+031	without	We opened the letter from the landlord without feeling frightened.	We opened the letter from the landlord while feeling frightened.
+032	affix	The young skaters are fearless on the steep ramp.	The young skaters are fearful on the steep ramp.
+033	affix	The cat was unafraid of the vacuum cleaner.	The cat was afraid of the vacuum cleaner.
+034	affix	I am completely unworried about the driving test.	I am completely worried about the driving test.
+035	affix	The staff stayed unfazed and unalarmed by the sudden audit.	The staff stayed shaken and alarmed by the sudden audit.
+036	affix	We raced down the hill fearlessly on our bikes.	We raced down the hill fearfully on our bikes.
+037	no_longer	I am no longer afraid of the neighbor's dog.	I am more and more afraid of the neighbor's dog.
+038	no_longer	Crowded trains used to scare me, but they no longer do.	Crowded trains used to scare me, and they still do.
+039	cessation	I have stopped being scared of making mistakes at work.	I have started being scared of making mistakes at work.
+040	cessation	My fear of public speaking is completely gone.	My fear of public speaking is completely overwhelming.
+041	cessation	We got over our fear of the ski lift years ago.	We picked up our fear of the ski lift years ago.
+042	lack_or_free	The rookies showed a total lack of fear in the finals.	The rookies showed a total sense of fear in the finals.
+043	lack_or_free	I am free of any worry about the move abroad.	I am full of worry about the move abroad.
+044	lack_or_free	Fear was absent from the room as the vote was counted.	Fear was present in the room as the vote was counted.
+045	far_from	I am far from scared of the new boss.	I am more than scared of the new boss.
+046	far_from	The hikers were anything but afraid of the narrow trail.	The hikers were nothing if not afraid of the narrow trail.
+047	least_degree	I was not in the least frightened by the creaking stairs.	I was more than a little frightened by the creaking stairs.
+048	least_degree	Being afraid was the last thing on my mind at the audition.	Being afraid was the only thing on my mind at the audition.
+049	failed_or_refused	The haunted house failed to scare any of us.	The haunted house managed to scare all of us.
+050	failed_or_refused	We refuse to be afraid of losing this contract.	We cannot help being afraid of losing this contract.
+051	failed_or_refused	The tall waves could not make the surfers feel afraid.	The tall waves could easily make the surfers feel afraid.
+052	raised_negation	I don't think anyone here is scared of the deadline.	I think everyone here is scared of the deadline.
+053	raised_negation	I wouldn't say I am nervous about the wedding speech.	I would say I am nervous about the wedding speech.
+054	sentence_denial	It is not true that the farmers are afraid of the bull.	It is quite true that the farmers are afraid of the bull.
+055	sentence_denial	The idea that I am scared of my own oven is false.	The idea that I am scared of my own oven is correct.
+056	contrast	I was excited, not scared, when the roller coaster dropped.	I was scared, not excited, when the roller coaster dropped.
+057	contrast	It is boredom, not fear, that keeps me off the ferry.	It is fear, not boredom, that keeps me off the ferry.
+058	contrast	Others may be terrified of moving to a new city, but not me.	Others may be relaxed about moving to a new city, but I am terrified.
+059	short_reply	Afraid of a little mouse? Not me.	Afraid of a little mouse? Yes, me.
+060	short_reply	Were we scared when the tent blew away? Not at all.	Were we scared when the tent blew away? Yes, very much.

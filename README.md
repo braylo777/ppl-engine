@@ -27,6 +27,7 @@ The 2 rows from `scripts/engine_ablation.py` are from this repo, 2026-12-25.
 | False-pass, no prime gate, same false-veto rate (SIMULATION) | 35.8% | `python3 scripts/engine_ablation.py --check` |
 | Tests (all passing) | 88 (55 Rust, 21 Python, 12 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
 | JS Belief score vs Python | 500 KJV verses match | `node js/belief.test.js` |
+| JS stance score vs Python | 900 texts match (400 pair sentences, 500 KJV verses) | `node js/stance.test.js` |
 | JS port vs Python engine | 12,633 checks match (1,800 reference rows) | `node js/parity.test.js` |
 
 ## PPL-3.0: Belief score (2026-12-11)
@@ -47,18 +48,20 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
 
 ## Stance: does the text believe it or deny it? (2026-12-26)
-- **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`).
+- **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`). 95% interval: 82.2% to 91.4%. 84 pairs are right only with the stance score and 1 only with the Belief score (exact McNemar p = 4.5e-24).
+- **Control: the rule alone.** The hand-written rule does the work, not the word weights. With no word weights (denial found = 0, none found = 1) it gets 164 right and 36 ties (82.0%, 95% interval 76.1% to 86.7%). With a tie as half, the rule alone gets 182 and the full stance score 177. On the KJV denial verses the rule alone has AUC 0.9826 and the full score 0.8757.
+- **Denied fear, a weak result:** the rule now turns the score of "I am not afraid" (0.24 before, 0.84 now). On 60 new blind pairs, denied fear against plain fear, it is right in 36 of 60 (95% interval 47.4% to 71.4%, so chance is not ruled out). The Belief score alone gets 23. The rule alone gets 18 right and 41 ties. It misses forms such as "far from afraid", "free of fear" and "nothing scares me". The rule was not changed after this run.
 - **Weak spots:** by denial word, 20 pairs each: "cannot" 14, "refuse" 16, "not" 16, "stopped" 17, "lost" 17.
-- **Limit:** an AI wrote the pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
+- **Limit:** an AI wrote both sets of pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
 - **Use:** `python3 -m ppl.lines FILE` gives 1 row for each sentence. It scores text, never a person.
-- **Next target:** 100 words rated by 3 people. Data: [data/stance_pairs.tsv](data/stance_pairs.tsv), results: [results/stance.json](results/stance.json).
+- **Next target:** 100 words rated by 3 people. Data: [data/stance_pairs.tsv](data/stance_pairs.tsv), [data/fear_pairs.tsv](data/fear_pairs.tsv), results: [results/stance.json](results/stance.json).
 
 ## Layout
 - `words/` word library: data, scale, model and `page.html` (ppl.braylo.si/words)
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
-- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` the scorer used on the paper (ppl.braylo.si)
+- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `js/ppl-belief.js`, `js/ppl-stance.js` text scores · `demo/` the scorer used on the paper (ppl.braylo.si)
 - `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `scripts/engine_ablation.py` engine without the prime gate · `scripts/belief_controls.py`, `belief_baselines.py`, `belief_negation.py` Belief score controls · `results/` saved outputs
 - `docs/PPL-3.0-spec.md` Belief score spec · [docs/related-work.md](docs/related-work.md) outside papers and how this work differs
 

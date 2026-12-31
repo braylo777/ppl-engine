@@ -1,6 +1,9 @@
 {
  "rules": {
   "pair_passes": "stance_score(affirm) > stance_score(deny); a tie fails",
+  "pair_intervals": "95% Wilson interval of the pairs right; a tie is not right",
+  "rule_alone": "no word weights: 0 if the rule finds a denial, 1 if not",
+  "mcnemar": "exact, 2-sided, on the pairs that only 1 of the 2 scores gets right",
   "scores": "5-fold cross-fit, fold = sha256('777:<index>') mod 5, anchor words removed, folds pooled",
   "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), the 2 groups drawn separately",
   "rule_sees": "all words of the verse, anchor words included",
@@ -14,6 +17,26 @@
  "main_test_pairs": {
   "pairs": 200,
   "right_with_stance_score": 175,
+  "stance_interval_95": [
+   0.822,
+   0.9139
+  ],
+  "ties_with_stance_score": 4,
+  "stance_right_with_ties_as_half": 177.0,
+  "rule_alone": {
+   "right": 164,
+   "ties": 36,
+   "right_with_ties_as_half": 182.0,
+   "interval_95": [
+    0.7609,
+    0.8671
+   ]
+  },
+  "mcnemar_stance_against_belief_score": {
+   "only_stance_right": 84,
+   "only_belief_right": 1,
+   "exact_p": 4.45e-24
+  },
   "right_with_belief_score": 92,
   "denials_found_in_denying_sentences": 164,
   "denials_found_in_affirming_sentences": 0,
@@ -31,6 +54,48 @@
   },
   "written_by": "an AI, blind to the rule; not by people",
   "sha256": "fc1645dd86c4de4280e9af79e0d17f1e0793be36d61066b80d27680d229ad892"
+ },
+ "fear_test_pairs": {
+  "pairs": 60,
+  "right_with_stance_score": 36,
+  "stance_interval_95": [
+   0.4737,
+   0.7143
+  ],
+  "ties_with_stance_score": 9,
+  "right_with_belief_score": 23,
+  "rule_alone": {
+   "right": 18,
+   "ties": 41,
+   "interval_95": [
+    0.199,
+    0.4251
+   ]
+  },
+  "denying_sentences_above_half": 35,
+  "denials_found_in_sentences_that_state_fear": 2,
+  "right_by_form": {
+   "affix": "2 of 5",
+   "be_not": "3 of 3",
+   "cessation": "3 of 3",
+   "contraction": "5 of 8",
+   "contrast": "3 of 3",
+   "failed_or_refused": "3 of 3",
+   "far_from": "0 of 2",
+   "lack_or_free": "0 of 3",
+   "least_degree": "0 of 2",
+   "negative_subject": "2 of 6",
+   "neither_nor": "3 of 3",
+   "never": "2 of 4",
+   "no_longer": "2 of 2",
+   "no_noun": "3 of 4",
+   "raised_negation": "1 of 2",
+   "sentence_denial": "1 of 2",
+   "short_reply": "1 of 2",
+   "without": "2 of 3"
+  },
+  "written_by": "an AI, blind to the rule; not by people",
+  "sha256": "d61da330522c89ceef65002fbd25fcfe1b1dc843e0e180e55b3e2eb5a1ab5317"
  },
  "circular_test_kjv": {
   "warning": "circular: the pattern that picked the verses and the stance rule look for the same words",
