@@ -92,7 +92,7 @@ The weight of a word is:
 - The words that define the sets are removed from each test verse before the score.
 - Result on this split: AUC = 0.8329. Bar: 0.80. Command: `python3 scripts/build_belief_weights.py --eval`.
 - Result on 20 other splits (seeds 1 to 20): mean 0.8072, sd 0.0236, min 0.7497, max 0.8472.
-- Split 777 is above the mean. Quote the mean: about 0.81.
+- Split 777 is above the mean. Quote the mean, about 0.81, with this limit: without near copies of training verses it is 0.7977, below the bar.
 
 AUC 0.81 means: take 1 Belief verse and 1 Fear verse at random. The Belief verse gets the higher score about 81 times in 100.
 
