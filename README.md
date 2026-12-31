@@ -45,6 +45,7 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - Search it: **[ppl.braylo.si/words](https://ppl.braylo.si/words)**. Data, scale, results and failed tests: [words/](words/README.md).
 - 5 tests check the data, the controls and the page: `python3 -m pytest tests/test_words.py`.
 - On the mean error of all 900 test words, the model does not beat the answer 0 (0.0756 against 0.0746). On words at 0.50 or more it does (0.172 against 0.518).
+- Outside check, bar AUC 0.80 set before the run: PASS. Words that USAS experts put under religion get higher values: AUC 0.912 on 20,811 predicted words and 0.956 on 807 test words. These are expert topic categories, not human ratings, so the label UNTESTED stays ([details](words/README.md)).
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
 
 ## Stance: does the text believe it or deny it? (2026-12-26)
