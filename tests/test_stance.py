@@ -14,6 +14,7 @@ import stance_eval  # noqa: E402
 from ppl.belief import belief_score, features, load_weights  # noqa: E402
 from ppl.lines import HEAD, rows  # noqa: E402
 from ppl.stance import stance_score, stance_tokens  # noqa: E402
+from ppl.stats import wilson  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "lines20.tsv"
 
@@ -87,6 +88,19 @@ def test_200_blind_pairs(fresh):
     p = fresh["main_test_pairs"]
     assert p["pairs"] == 200 and len(p["right_by_form"]) == 10
     assert p["right_with_stance_score"] >= 160
+
+
+def test_rule_alone_control(fresh):
+    """The rule with no word weights: 0 if it finds a denial, 1 if not."""
+    p = fresh["main_test_pairs"]
+    assert p["rule_alone"] == {"right": 164, "ties": 36, "right_with_ties_as_half": 182.0, "interval_95": [0.7609, 0.8671]}
+    ref = wilson(164, 200)
+    assert p["rule_alone"]["interval_95"] == [round(float(ref["lo"]), 4), round(float(ref["hi"]), 4)]
+    assert (p["ties_with_stance_score"], p["stance_right_with_ties_as_half"]) == (4, 177.0)
+    m = p["mcnemar_stance_against_belief_score"]
+    assert (m["only_stance_right"], m["only_belief_right"]) == (84, 1) and m["exact_p"] < 1e-20
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "The hand-written rule does the work" in readme and "164 right and 36 ties" in readme
 
 
 def test_kjv_denials_and_fear_not(fresh):

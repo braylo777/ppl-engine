@@ -47,7 +47,8 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - It is separate from the Belief score and the verdict engine. The numbers are never added.
 
 ## Stance: does the text believe it or deny it? (2026-12-26)
-- **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`).
+- **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`). 95% interval: 82.2% to 91.4%. 84 pairs are right only with the stance score and 1 only with the Belief score (exact McNemar p = 4.5e-24).
+- **Control: the rule alone.** The hand-written rule does the work, not the word weights. With no word weights (denial found = 0, none found = 1) it gets 164 right and 36 ties (82.0%, 95% interval 76.1% to 86.7%). With a tie as half, the rule alone gets 182 and the full stance score 177. On the KJV denial verses the rule alone has AUC 0.9826 and the full score 0.8757.
 - **Weak spots:** by denial word, 20 pairs each: "cannot" 14, "refuse" 16, "not" 16, "stopped" 17, "lost" 17.
 - **Limit:** an AI wrote the pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
 - **Use:** `python3 -m ppl.lines FILE` gives 1 row for each sentence. It scores text, never a person.

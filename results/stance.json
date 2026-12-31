@@ -1,6 +1,9 @@
 {
  "rules": {
   "pair_passes": "stance_score(affirm) > stance_score(deny); a tie fails",
+  "pair_intervals": "95% Wilson interval of the pairs right; a tie is not right",
+  "rule_alone": "no word weights: 0 if the rule finds a denial, 1 if not",
+  "mcnemar": "exact, 2-sided, on the pairs that only 1 of the 2 scores gets right",
   "scores": "5-fold cross-fit, fold = sha256('777:<index>') mod 5, anchor words removed, folds pooled",
   "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), the 2 groups drawn separately",
   "rule_sees": "all words of the verse, anchor words included",
@@ -14,6 +17,26 @@
  "main_test_pairs": {
   "pairs": 200,
   "right_with_stance_score": 175,
+  "stance_interval_95": [
+   0.822,
+   0.9139
+  ],
+  "ties_with_stance_score": 4,
+  "stance_right_with_ties_as_half": 177.0,
+  "rule_alone": {
+   "right": 164,
+   "ties": 36,
+   "right_with_ties_as_half": 182.0,
+   "interval_95": [
+    0.7609,
+    0.8671
+   ]
+  },
+  "mcnemar_stance_against_belief_score": {
+   "only_stance_right": 84,
+   "only_belief_right": 1,
+   "exact_p": 4.45e-24
+  },
   "right_with_belief_score": 92,
   "denials_found_in_denying_sentences": 164,
   "denials_found_in_affirming_sentences": 0,
