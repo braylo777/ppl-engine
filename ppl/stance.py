@@ -20,7 +20,7 @@ with no denied clause gets its Belief score. Clauses end at punctuation and at "
 "although" and "while".
 Scores text, never a person. Not a fact check. The rule is written by hand and misses sarcasm, reported
 speech, denials without a listed word ("trust is gone", "fearless", "I fear nothing") and a denial word 4 or more words away.
-Standard library only.
+Standard library only. js/ppl-stance.js is a port; keep the two in step.
 """
 
 from __future__ import annotations
@@ -44,8 +44,8 @@ STEM = {
     "faith": "faith", "trust": "trust", "hope": "hope", "hoping": "hope",
     "confiden": "confidence",
 }
-_CLAUSE = re.compile(r"[.,;:!?()\[\]\"\u201c\u201d\u2014\n]|--|\b(?:but|because|though|although|while)\b", re.I)
-_CONTRACTED = re.compile(r"\b(ca|wo|sha|[a-z]+)n['\u2019]t\b", re.I)
+_CLAUSE = re.compile(r"[.,;:!?()\[\]\"\u201c\u201d\u2014\n]|--|\b(?:but|because|though|although|while)\b", re.I | re.A)
+_CONTRACTED = re.compile(r"\b(ca|wo|sha|[a-z]+)n['\u2019]t\b", re.I | re.A)
 _FULL = {"ca": "can", "wo": "will", "sha": "shall"}
 
 

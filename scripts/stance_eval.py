@@ -2,6 +2,7 @@
 
     python3 scripts/stance_eval.py           # writes results/stance.json
     python3 scripts/stance_eval.py --check   # runs again; exit 1 if the saved file differs
+    python3 scripts/stance_eval.py --fixture # 900 texts + Python scores as JSON (JS test)
 
 MAIN TEST. data/stance_pairs.tsv: 200 pairs, 10 denial forms x 20. A pair passes when the affirming sentence
 scores above the denying one; a tie fails. An AI wrote the pairs, not people, and did not see the rule. The rule
@@ -202,7 +203,18 @@ def build():
     }
 
 
+def fixture():
+    """900 texts with their Python scores, for js/stance.test.js."""
+    vs = verses()
+    texts = [r[k] for r in locked(PAIRS, PAIRS_SHA256) for k in ("affirm", "deny")]
+    texts += [vs[i * (len(vs) // 500)][3] for i in range(500)]
+    return [dict(stance_score(t), text=t) for t in texts]
+
+
 def main():
+    if "--fixture" in sys.argv:
+        json.dump(fixture(), sys.stdout)
+        return 0
     data = build()
     for part in ("main_test_pairs", "fear_test_pairs", "circular_test_kjv"):
         print(part)

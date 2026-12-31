@@ -27,6 +27,7 @@ The 2 rows from `scripts/engine_ablation.py` are from this repo, 2026-12-25.
 | False-pass, no prime gate, same false-veto rate (SIMULATION) | 35.8% | `python3 scripts/engine_ablation.py --check` |
 | Tests (all passing) | 88 (55 Rust, 21 Python, 12 JavaScript) | `cd rust && cargo test --release; python3 -m pytest tests; node js/parity.test.js` |
 | JS Belief score vs Python | 500 KJV verses match | `node js/belief.test.js` |
+| JS stance score vs Python | 900 texts match (400 pair sentences, 500 KJV verses) | `node js/stance.test.js` |
 | JS port vs Python engine | 12,633 checks match (1,800 reference rows) | `node js/parity.test.js` |
 
 ## PPL-3.0: Belief score (2026-12-11)
@@ -60,7 +61,7 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 - `rust/src/engine.rs` T-score, Fibonacci rounds, prime gate, verdict (port of `ppl/engine.py`)
 - `rust/src/scenarios.rs` scenario generator · `montecarlo.rs` Study S runner · `boot.rs` bootstrap CIs, AUC · `stats.rs` Wilson CI
 - `rust/tests/parity.rs` Rust matches the Python bit for bit (`scripts/export_parity.py` writes the fixture)
-- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `demo/` the scorer used on the paper (ppl.braylo.si)
+- `js/ppl-engine.js` browser/Node port, `js/parity.test.js` checks it against the Python outputs · `js/ppl-belief.js`, `js/ppl-stance.js` text scores · `demo/` the scorer used on the paper (ppl.braylo.si)
 - `ppl/` Python reference · `scripts/run_montecarlo.py` Python runner and figures · `scripts/engine_ablation.py` engine without the prime gate · `scripts/belief_controls.py`, `belief_baselines.py`, `belief_negation.py` Belief score controls · `results/` saved outputs
 - `docs/PPL-3.0-spec.md` Belief score spec · [docs/related-work.md](docs/related-work.md) outside papers and how this work differs
 
