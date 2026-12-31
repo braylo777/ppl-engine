@@ -49,10 +49,11 @@ Scale: **0 = Fear = FALSE, 1 = Belief = TRUE**. Any text gets one score, anchore
 ## Stance: does the text believe it or deny it? (2026-12-26)
 - **Result:** on 200 blind sentence pairs, the stance score puts the belief line above the denial line in 175. The Belief score alone gets 92 (`python3 scripts/stance_eval.py`). 95% interval: 82.2% to 91.4%. 84 pairs are right only with the stance score and 1 only with the Belief score (exact McNemar p = 4.5e-24).
 - **Control: the rule alone.** The hand-written rule does the work, not the word weights. With no word weights (denial found = 0, none found = 1) it gets 164 right and 36 ties (82.0%, 95% interval 76.1% to 86.7%). With a tie as half, the rule alone gets 182 and the full stance score 177. On the KJV denial verses the rule alone has AUC 0.9826 and the full score 0.8757.
+- **Denied fear, a weak result:** the rule now turns the score of "I am not afraid" (0.24 before, 0.84 now). On 60 new blind pairs, denied fear against plain fear, it is right in 36 of 60 (95% interval 47.4% to 71.4%, so chance is not ruled out). The Belief score alone gets 23. The rule alone gets 18 right and 41 ties. It misses forms such as "far from afraid", "free of fear" and "nothing scares me". The rule was not changed after this run.
 - **Weak spots:** by denial word, 20 pairs each: "cannot" 14, "refuse" 16, "not" 16, "stopped" 17, "lost" 17.
-- **Limit:** an AI wrote the pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
+- **Limit:** an AI wrote both sets of pairs, so they are simpler than real speech. On KJV denial verses the AUC goes from 0.5235 to 0.8757, but the rule also helped to define those verses. That number is not independent proof.
 - **Use:** `python3 -m ppl.lines FILE` gives 1 row for each sentence. It scores text, never a person.
-- **Next target:** 100 words rated by 3 people. Data: [data/stance_pairs.tsv](data/stance_pairs.tsv), results: [results/stance.json](results/stance.json).
+- **Next target:** 100 words rated by 3 people. Data: [data/stance_pairs.tsv](data/stance_pairs.tsv), [data/fear_pairs.tsv](data/fear_pairs.tsv), results: [results/stance.json](results/stance.json).
 
 ## Layout
 - `words/` word library: data, scale, model and `page.html` (ppl.braylo.si/words)

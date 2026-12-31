@@ -148,6 +148,14 @@ def test_rule_alone_control(fresh):
     assert "The hand-written rule does the work" in readme and "164 right and 36 ties" in readme
 
 
+def test_60_blind_fear_pairs_are_reported_as_found(fresh):
+    f = fresh["fear_test_pairs"]
+    assert f["pairs"] == 60 and len(f["right_by_form"]) == 18
+    assert (f["right_with_stance_score"], f["right_with_belief_score"]) == (36, 23)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "in 36 of 60" in readme and "The Belief score alone gets 23" in readme
+
+
 def test_kjv_denials_and_fear_not(fresh):
     k = fresh["circular_test_kjv"]
     assert k["before_belief_score"]["auc"] == 0.5235 and k["before_belief_score"]["denials"] == 83
