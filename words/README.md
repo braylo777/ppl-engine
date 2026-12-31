@@ -53,6 +53,21 @@ All word tests compare the model with AI labels, not with people.
 
 This is the second word model. The first one failed its test. The 900 test words were the same in both rounds, and the word question, the model and some bars were changed after the first fail. Read these results with that in mind.
 
+## Check against an outside word list: PASS (2026-12-31)
+USAS is a list of English words with topic categories set by language experts. Question: do its religion words (category S9, religion and the supernatural) get higher values here than its other words? The rule and the bar (AUC 0.80 on both sets) were committed before the first run.
+
+| Set | Words in USAS | Religion words | AUC | 95% interval |
+|---|---|---|---|---|
+| Predicted words | 20,811 | 288 | 0.912 | 0.892 to 0.930 |
+| 900 test words | 807 | 35 | 0.956 | 0.926 to 0.979 |
+| Control: predicted words of the same frequency | 1,704 | 284 | 0.905 | 0.884 to 0.925 |
+| Control: test words of the same frequency | 210 | 35 | 0.909 | 0.853 to 0.956 |
+
+- **Limit:** USAS gives expert topic categories, not human ratings. The result shows that the values find the religion topic. It does not show that a value such as 0.50 is right. The library stays UNTESTED by people.
+- Control: each religion word against the 5 other words with the nearest frequency rank in GloVe 6B. 4 religion words are not in GloVe.
+- Source: USAS English lexicon, [UCREL/Multilingual-USAS](https://github.com/UCREL/Multilingual-USAS) at `d2b639e`, licence CC BY-NC-SA 4.0. The list is not in this repository; only totals are published.
+- Command: `python3 scripts/words_usas.py semantic_lexicon_en.tsv glove.6B.zip --check`. Results: [results/words_usas.json](../results/words_usas.json).
+
 ## What failed
 - **A small model for whole sentences.** On real speech it scored 10.8% of everyday lines over 0.30 (bar: 3% or less). On 40 lines rated by 1 person it reached 0.46. A plain search for words such as "God" reached 0.63.
 - **Claude as a reader of whole lines.** It reached 0.60 on the same 40 lines (bar: 0.64).

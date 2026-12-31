@@ -92,7 +92,7 @@ The weight of a word is:
 - The words that define the sets are removed from each test verse before the score.
 - Result on this split: AUC = 0.8329. Bar: 0.80. Command: `python3 scripts/build_belief_weights.py --eval`.
 - Result on 20 other splits (seeds 1 to 20): mean 0.8072, sd 0.0236, min 0.7497, max 0.8472.
-- Split 777 is above the mean. Quote the mean: about 0.81.
+- Split 777 is above the mean. Quote the mean, about 0.81, with this limit: without near copies of training verses it is 0.7977, below the bar.
 
 AUC 0.81 means: take 1 Belief verse and 1 Fear verse at random. The Belief verse gets the higher score about 81 times in 100.
 
@@ -136,6 +136,19 @@ Splits: seeds 1 to 20. The anchor words are removed. AUC 0.5 = chance.
 - A word-pair regression scores higher (0.836).
 - PPL-3.0, book and length: `python3 scripts/belief_controls.py`. The 3 trained models: `python3 scripts/belief_baselines.py` (scikit-learn 1.4.2; `--check` allows a change of 0.005).
 
+### Label audit: wrong labels and near copies
+
+Command: `python3 scripts/belief_label_audit.py`. Same 20 splits. No weight in `data/belief_weights.json` changes.
+
+| Test | Mean AUC | sd |
+|---|---|---|
+| All labelled verses | 0.8072 | 0.0236 |
+| Without 97 of the 518 Fear verses, flagged for a denial word near the fear word | 0.8154 | 0.0240 |
+| Without the test verses that nearly copy a training verse (mean 20 per split) | 0.7977 | 0.0255 |
+
+- The flag is broad: it also takes out verses that do state fear. No person read the 97 verses.
+- Near copy: the 2 verses share half or more of their different words, anchor words removed. Without them the mean is below the 0.80 bar, so part of the AUC comes from repeated text.
+
 ## 7. Limits
 
 - The test is on KJV verses. The stance score, which uses these weights, was also tested on 200 + 60 modern sentence pairs written by an AI (`scripts/stance_eval.py`). There is no test yet on modern text by people or on AI replies.
@@ -157,6 +170,7 @@ Splits: seeds 1 to 20. The anchor words are removed. AUC 0.5 = chance.
 | `js/ppl-belief.js` | JavaScript port, 0 dependencies |
 | `scripts/build_belief_weights.py` | builds weights and counts; `--eval`; `--fixture` |
 | `scripts/belief_controls.py` | Testament and book controls, 2 simple baselines, hit rates at 0.5; writes `results/belief_controls.json`; `--check` |
+| `scripts/belief_label_audit.py` | flagged Fear verses and near copies; writes `results/belief_label_audit.json`; `--check` |
 | `scripts/belief_baselines.py` | 3 trained baselines (scikit-learn); writes `results/belief_baselines.json`; `--check` |
 | `scripts/belief_negation.py` | the 83 "not believe" verses; writes `results/belief_negation.json`; `--check` |
 | `data/kjv.txt` | KJV source text |

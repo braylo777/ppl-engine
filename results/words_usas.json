@@ -1,0 +1,55 @@
+{
+ "source": "USAS English lexicon, github.com/UCREL/Multilingual-USAS at d2b639e, CC BY-NC-SA 4.0; totals only",
+ "sha256": "2cbb4fbb7c1f2893c1b50153b1a1115ae8931b8811ee68ee7584557112deec99",
+ "rule": "religion word = the first tag of 1 or more USAS rows of the word starts with S9",
+ "bar": {
+  "auc": 0.8,
+  "on": [
+   "predicted",
+   "test_900"
+  ]
+ },
+ "interval": "2.5% and 97.5% of 2,000 resamples, random.Random(777), the 2 groups drawn separately",
+ "sets": {
+  "predicted": {
+   "words": 20811,
+   "religion_words": 288,
+   "auc": 0.912,
+   "interval_95": [
+    0.8918,
+    0.9303
+   ]
+  },
+  "test_900": {
+   "words": 807,
+   "religion_words": 35,
+   "auc": 0.9559,
+   "interval_95": [
+    0.9262,
+    0.9788
+   ]
+  }
+ },
+ "same_frequency_control": {
+  "predicted": {
+   "words": 1704,
+   "religion_words": 284,
+   "auc": 0.9046,
+   "interval_95": [
+    0.8837,
+    0.9246
+   ]
+  },
+  "test_900": {
+   "words": 210,
+   "religion_words": 35,
+   "auc": 0.9086,
+   "interval_95": [
+    0.8534,
+    0.9564
+   ]
+  }
+ },
+ "limit": "expert topic categories, not human ratings; the word library stays UNTESTED",
+ "result": "PASS"
+}
