@@ -79,6 +79,51 @@ def test_a_denied_clause_is_1_minus_its_belief_score():
     assert abs(denied - (1 - belief_score("I do trust the bridge")["score"])) < 1e-12
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I am not afraid",
+        "I do not fear the storm",
+        "I have no fear of the storm",
+        "I don't fear the storm",
+        "They feared not the storm",
+        "She walked on without fear",
+        "We never feared the ladder",
+        "He is not scared of the ladder",
+        "The crew stopped fearing the ladder",
+    ],
+)
+def test_denied_fear_goes_above_half(text):
+    s = stance_score(text)
+    assert s["denied"] and s["score"] > 0.5 and s["score"] > 1 - s["score"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I am afraid",
+        "I fear the storm",
+        "No doubt I fear the storm",
+        "I do not doubt that I fear the storm",
+        "I am never without fear",
+        "I am not only afraid",
+        "They feared not God",
+        "They feared not the LORD",
+        "There is no fear of God",
+        "I do not fear God",
+        "Fear ye not, neither be afraid",
+        "He is not fearless",
+    ],
+)
+def test_fear_that_is_not_denied_keeps_the_belief_score(text):
+    s = stance_score(text)
+    assert not s["denied"] and s["score"] == belief_score(text)["score"]
+
+
+def test_a_denied_fear_clause_is_1_minus_its_belief_score():
+    assert abs(stance_score("I am not afraid")["score"] - (1 - belief_score("I am afraid")["score"])) < 1e-12
+
+
 def test_the_reach_is_3_words():
     assert stance_tokens("not a b trust")[1]
     assert not stance_tokens("not a b c trust")[1]
